@@ -28,31 +28,56 @@ export const ZONAS_PORTAL_VILELAS: { nombre: string; estado: EstadoZonaPortal }[
   { nombre: 'Tres Bocas · Camino costero', estado: 'ALERTA' },
 ];
 
+// Río Paraguay en Puerto Bermejo: lectura del 15/12/2026 según la página
+// agrofy (que cita INA / Prefectura). No es el portal de Vilelas.
+export const LECTURA_PARAGUAY = {
+  altura_m: 6.45,
+  fecha: '2026-12-15',
+  umbral_alerta_m: 6.5,
+  umbral_evacuacion_m: 7.0,
+  fuente: 'agrofy (cita INA / Prefectura), lectura del 15/12/2026',
+  url: 'https://news.agrofy.com.ar/altura-de-los-rios/bermejo',
+};
+
 // Devuelve las cuencas con el río Paraná tomado del portal de Vilelas.
 export function aplicarLecturaPortal<T extends Record<string, { nivel_actual_m: number | null; umbral_alerta: number | null; umbral_evacuacion: number | null }>>(cuencas: T): T {
-  const parana = cuencas['parana'];
-  if (!parana) return cuencas;
-  return {
-    ...cuencas,
-    parana: {
-      ...parana,
+  const out: Record<string, { nivel_actual_m: number | null; umbral_alerta: number | null; umbral_evacuacion: number | null }> = { ...cuencas };
+  if (cuencas['parana']) {
+    out['parana'] = {
+      ...cuencas['parana'],
       nivel_actual_m: LECTURA_PORTAL_VILELAS.altura_m,
       umbral_alerta: LECTURA_PORTAL_VILELAS.umbral_alerta_m,
       umbral_evacuacion: LECTURA_PORTAL_VILELAS.umbral_evacuacion_m,
-    },
-  };
+    };
+  }
+  if (cuencas['paraguay']) {
+    out['paraguay'] = {
+      ...cuencas['paraguay'],
+      nivel_actual_m: LECTURA_PARAGUAY.altura_m,
+      umbral_alerta: LECTURA_PARAGUAY.umbral_alerta_m,
+      umbral_evacuacion: LECTURA_PARAGUAY.umbral_evacuacion_m,
+    };
+  }
+  return out as T;
 }
 
 // Estación de Barranqueras con la lectura del portal (solo el valor actual y los umbrales).
 export function aplicarLecturaPortalEstaciones<T extends { id: string; altura_actual_m: number; nivel_alerta_m: number; nivel_evacuacion_m: number }>(estaciones: T[]): T[] {
-  return estaciones.map((e) =>
-    e.id === 'est_barranqueras'
-      ? {
-          ...e,
-          altura_actual_m: LECTURA_PORTAL_VILELAS.altura_m,
-          nivel_alerta_m: LECTURA_PORTAL_VILELAS.umbral_alerta_m,
-          nivel_evacuacion_m: LECTURA_PORTAL_VILELAS.umbral_evacuacion_m,
-        }
-      : e
-  );
+  return estaciones.map((e) => {
+    if (e.id === 'est_barranqueras')
+      return {
+        ...e,
+        altura_actual_m: LECTURA_PORTAL_VILELAS.altura_m,
+        nivel_alerta_m: LECTURA_PORTAL_VILELAS.umbral_alerta_m,
+        nivel_evacuacion_m: LECTURA_PORTAL_VILELAS.umbral_evacuacion_m,
+      };
+    if (e.id === 'est_puerto_bermejo')
+      return {
+        ...e,
+        altura_actual_m: LECTURA_PARAGUAY.altura_m,
+        nivel_alerta_m: LECTURA_PARAGUAY.umbral_alerta_m,
+        nivel_evacuacion_m: LECTURA_PARAGUAY.umbral_evacuacion_m,
+      };
+    return e;
+  });
 }
