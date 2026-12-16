@@ -5,6 +5,7 @@ import { Cuenca, Localidad, EstacionHidrometrica, BarrioVulnerable, TicketSOS, R
 
 // Importaciones estándar del mapa de Claude
 import { MapaAreasAfectadas } from './MapaAreasAfectadas';
+import { ProyeccionCrecida } from './ProyeccionCrecida';
 import { MapaInfraestructura } from './MapaInfraestructura';
 
 // Este proyecto usa Leaflet puro (`leaflet`), no el wrapper `react-leaflet`
@@ -269,6 +270,8 @@ export const MapasVulnerabilidad: React.FC<Props> = ({
     <div className="space-y-10">
       {/* 🗺️ MAPA 1: ÁREAS AFECTADAS (Barranqueras, Puerto Vilelas, Resistencia) */}
       <MapaAreasAfectadas />
+
+      <ProyeccionCrecida />
 
       {/* ⚠️ MAPA 2: GRAN RESISTENCIA (Resistencia, Barranqueras, Fontana, Puerto Vilelas) */}
       <section className="bg-slate-900/60 p-4 rounded-xl border border-slate-800/60">
