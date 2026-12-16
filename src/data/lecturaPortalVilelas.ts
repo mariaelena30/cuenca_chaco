@@ -42,3 +42,17 @@ export function aplicarLecturaPortal<T extends Record<string, { nivel_actual_m: 
     },
   };
 }
+
+// Estación de Barranqueras con la lectura del portal (solo el valor actual y los umbrales).
+export function aplicarLecturaPortalEstaciones<T extends { id: string; altura_actual_m: number; nivel_alerta_m: number; nivel_evacuacion_m: number }>(estaciones: T[]): T[] {
+  return estaciones.map((e) =>
+    e.id === 'est_barranqueras'
+      ? {
+          ...e,
+          altura_actual_m: LECTURA_PORTAL_VILELAS.altura_m,
+          nivel_alerta_m: LECTURA_PORTAL_VILELAS.umbral_alerta_m,
+          nivel_evacuacion_m: LECTURA_PORTAL_VILELAS.umbral_evacuacion_m,
+        }
+      : e
+  );
+}

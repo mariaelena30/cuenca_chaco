@@ -31,7 +31,7 @@ import { AyudaEmergencia } from './components/AyudaEmergencia';
 import MapasVulnerabilidad from './components/MapasVulnerabilidad';
 import { IdiomaProvider, useIdioma } from './i18n';
 import { AvisosOficiales } from './components/AvisosOficiales';
-import { aplicarLecturaPortal } from './data/lecturaPortalVilelas';
+import { aplicarLecturaPortal, aplicarLecturaPortalEstaciones } from './data/lecturaPortalVilelas';
 // Barrios RENABAP (Barranqueras + Vilelas) fusionados con los que ya
 // tenias en chacoData.ts. Esto es lo que se ve apenas carga la app.
 const BARRIOS_INICIALES: Record<string, BarrioVulnerable> = {
@@ -55,7 +55,7 @@ function AppContenido() {
   const [cuencas, setCuencas] = useState<Record<string, Cuenca>>(() => aplicarLecturaPortal(CUENCAS_DETALLE));
   const [localidades, setLocalidades] = useState<Record<string, Localidad>>(LOCALIDADES_DETALLE);
   const [barrios, setBarrios] = useState<Record<string, BarrioVulnerable>>(BARRIOS_INICIALES);
-  const [estaciones, setEstaciones] = useState<EstacionHidrometrica[]>(ESTACIONES_HIDROMETRICAS);
+  const [estaciones, setEstaciones] = useState<EstacionHidrometrica[]>(() => aplicarLecturaPortalEstaciones(ESTACIONES_HIDROMETRICAS));
   const [crecidasHistoricas] = useState<CrecidaHistorica[]>(CRECIDAS_HISTORICAS);
   const [alertasSMN, setAlertasSMN] = useState<EstadoAlertasSMN>({
     alertas: [],
@@ -105,7 +105,7 @@ function AppContenido() {
     if (resAlertas.status === 'fulfilled') setAlertasSMN(resAlertas.value);
     else console.warn('No se pudo traer /alertas:', resAlertas.reason);
 
-    if (resEstaciones.status === 'fulfilled') setEstaciones(resEstaciones.value);
+    if (resEstaciones.status === 'fulfilled') setEstaciones(aplicarLecturaPortalEstaciones(resEstaciones.value));
     else console.warn('No se pudieron armar las estaciones:', resEstaciones.reason);
   };
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { LECTURA_PORTAL_VILELAS as L, ZONAS_PORTAL_VILELAS } from '../data/lecturaPortalVilelas';
 
 const horasDesde = (iso: string): number => (Date.now() - new Date(iso).getTime()) / 3_600_000;
@@ -15,8 +15,36 @@ const colorEstado = (estado: string): string =>
     ? 'bg-amber-900/50 text-amber-300 border-amber-500/60'
     : 'bg-slate-800 text-slate-300 border-slate-600';
 
+const CADA_HORAS = 2;
+
 export const LecturaPortalVilelas: React.FC = () => {
+  const [ahora, setAhora] = useState<number>(Date.now());
+  const [avisado, setAvisado] = useState<boolean>(false);
   const horas = horasDesde(L.actualizado);
+  const horasCopiado = (ahora - new Date(L.copiado).getTime()) / 3_600_000;
+  const hayQueVerificar = horasCopiado >= CADA_HORAS;
+
+  // Revisa cada 5 minutos si ya pasó el intervalo para verificar con el portal.
+  useEffect(() => {
+    const id = window.setInterval(() => setAhora(Date.now()), 5 * 60 * 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  // Notificación del navegador (si el usuario dio permiso), una vez por ciclo.
+  useEffect(() => {
+    if (!hayQueVerificar || avisado) return;
+    setAvisado(true);
+    if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+      new Notification('Verificar umbral en portal de Vilelas', {
+        body: 'Pasaron 2 horas desde la última carga. Revisá altura y umbrales en hidrometro.concejovilelas.com',
+      });
+    }
+  }, [hayQueVerificar, avisado]);
+
+  const pedirPermiso = () => {
+    if (typeof Notification !== 'undefined') void Notification.requestPermission().then(() => setAhora(Date.now()));
+  };
+
   const sobreEvacuacion = L.altura_m >= L.umbral_evacuacion_m;
   const sobreAlerta = L.altura_m >= L.umbral_alerta_m;
   const desactualizada = horas > 2;
@@ -59,6 +87,19 @@ export const LecturaPortalVilelas: React.FC = () => {
           </li>
         ))}
       </ul>
+
+      {hayQueVerificar && (
+        <div className="mt-3 rounded-lg border border-red-500/70 bg-red-900/40 p-2 text-xs text-red-200">
+          <span className="font-bold">Verificar el umbral y la altura en el portal de Vilelas.</span>{' '}
+          Pasaron {Math.floor(horasCopiado)} h desde la última carga.{' '}
+          <a href={L.url} target="_blank" rel="noopener noreferrer" className="underline">Abrir portal</a>
+        </div>
+      )}
+      {typeof Notification !== 'undefined' && Notification.permission === 'default' && (
+        <button type="button" onClick={pedirPermiso} className="mt-2 text-[11px] text-sky-400 underline">
+          Activar aviso del navegador cada 2 h
+        </button>
+      )}
 
       <p className="text-[11px] text-slate-500 mt-3">
         Actualizado por el portal: {fechaCorta(L.actualizado)} · Copiado aquí: {fechaCorta(L.copiado)}
