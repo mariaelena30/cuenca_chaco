@@ -26,6 +26,10 @@ export const MapaAreasAfectadas: React.FC = () => {
     }).addTo(mapa);
     mapaRef.current = mapa;
 
+    // Recalcula el tamaño del mapa cuando cambia el ancho de la pantalla
+    const observador = new ResizeObserver(() => mapa.invalidateSize());
+    observador.observe(contenedorRef.current);
+
     CAPAS.forEach((capa) => {
       fetch(capa.url)
         .then((r) => {
@@ -52,24 +56,25 @@ export const MapaAreasAfectadas: React.FC = () => {
     });
 
     return () => {
+      observador.disconnect();
       mapa.remove();
       mapaRef.current = null;
     };
   }, []);
 
   return (
-    <section style={{ padding: '16px' }}>
-      <h2 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '6px' }}>
+    <section style={{ padding: '16px', boxSizing: 'border-box', width: '100%', maxWidth: '100%', overflowX: 'hidden' }}>
+      <h2 style={{ fontSize: 'clamp(1.05rem, 4vw, 1.25rem)', fontWeight: 700, marginBottom: '6px', lineHeight: 1.3 }}>
         Mapas de áreas afectadas: Barranqueras, Puerto Vilelas y Resistencia
       </h2>
-      <p style={{ fontSize: '0.9rem', marginBottom: '10px' }}>
+      <p style={{ fontSize: 'clamp(0.8rem, 3.5vw, 0.9rem)', marginBottom: '10px', lineHeight: 1.4 }}>
         {areasDisponibles
           ? 'PRELIMINAR, SIN VALIDAR: agua nueva estimada con Sentinel-1 (19/09/2026 y 25/10/2026). No usar para decisiones operativas hasta su validación.'
           : 'Áreas afectadas: pendiente de procesamiento con imágenes Sentinel-1. Se mostrarán acá cuando estén cargadas.'}
       </p>
       <div
         ref={contenedorRef}
-        style={{ height: '480px', width: '100%', borderRadius: '12px', overflow: 'hidden' }}
+        style={{ height: 'clamp(320px, 60vh, 560px)', width: '100%', maxWidth: '100%', borderRadius: '12px', overflow: 'hidden', boxSizing: 'border-box' }}
       />
     </section>
   );
