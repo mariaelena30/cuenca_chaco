@@ -27,6 +27,7 @@ export interface Cuenca {
   umbral_evacuacion: number | null;
   fuente: string;
   conectado: boolean;
+  subcuencas_tributarias?: SubcuencaTributaria[];
   ultima_verificacion: string | null;
   bbox_aprox: {
     lat_min: number;
@@ -92,6 +93,8 @@ export interface BarrioVulnerable {
   familias_estimadas?: number;
   via_acceso_critica?: string;
   estado_actual?: 'SEGURO' | 'RIESGO_MEDIO' | 'RIESGO_ALTO' | 'INUNDADO';
+  direccion_referencia?: string;
+  esCritico?: boolean;
 }
 
 export interface EstacionHidrometrica {
@@ -178,7 +181,7 @@ export interface CentroEvacuacion {
   // true solo si estos datos fueron confirmados con la institucion real.
   // Si es false, la UI debe mostrar "SIN CONFIRMAR" en vez de tratar
   // capacidadTotal/responsable/telefono como datos ciertos.
-  confirmado: boolean;
+  confirmado?: boolean;
 }
 
 export interface AlertaPreVerificacion {
@@ -226,4 +229,41 @@ export interface BotMessage {
   texto: string;
   timestamp: string;
   opciones?: string[];
+}
+
+export interface SubcuencaTributaria {
+  nombre: string;
+  descripcion?: string;
+  caracteristicas?: string;
+  area_km2?: number;
+}
+
+export interface EstacionBombeo {
+  id: string;
+  nombre: string;
+  localidad: string;
+  cuenca_o_valle: string;
+  lat: number;
+  lon: number;
+  bombas_totales: number;
+  bombas_activas: number;
+  capacidad_m3_seg: number;
+  estado_compuerta: 'ABIERTA' | 'CERRADA' | 'PARCIAL';
+  nivel_reservorio_m: number;
+  nivel_rio_exterior_m: number;
+  estado_operativo: string;
+  generador_auxiliar: string;
+  ultima_inspeccion: string;
+}
+
+export interface MensajeDifusion {
+  id: string;
+  timestamp: string;
+  tipo: string;
+  canal: string;
+  destinatarios_segmento: string;
+  destinatarios_conteo: number;
+  mensaje: string;
+  autor: string;
+  estado: string;
 }

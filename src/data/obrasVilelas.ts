@@ -24,7 +24,7 @@ plazo_estimado: string;
 poblacion_beneficiada_aprox?: number;
 estado_actual: 'CONFIRMADA' |
 'PENDIENTE_RELEV_TECNICO' | 'EN_EJECUCION'
-| 'COMPLETADA';
+| 'COMPLETADA' | 'RECIENTEMENTE_CONFIRMADA';
 prioridad: number; // 1 = máxima
 maquinaria_requerida?: string[];
 }

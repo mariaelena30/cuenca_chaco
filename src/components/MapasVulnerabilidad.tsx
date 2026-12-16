@@ -110,7 +110,7 @@ export const MapasVulnerabilidad: React.FC<Props> = ({
   // ---- Barrios del Gran Resistencia (por coordenadas) ----
   const barriosGran = useMemo(
     () =>
-      Object.values(barrios).filter(
+      (Object.values(barrios) as BarrioVulnerable[]).filter(
         (b) =>
           esNumero(b.lat) &&
           esNumero(b.lon) &&
