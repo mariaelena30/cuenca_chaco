@@ -81,3 +81,24 @@ export function aplicarLecturaPortalEstaciones<T extends { id: string; altura_ac
     return e;
   });
 }
+
+// Localidades que dependen de la estación de Barranqueras: usan la misma lectura.
+export function aplicarLecturaPortalLocalidades<T extends { estacion_hidrometrica_asociada?: string; nivel_metros: number | null; umbral_alerta: number | null; umbral_evacuacion: number | null; estado: string; fuente: string }>(localidades: Record<string, T>): Record<string, T> {
+  const out: Record<string, T> = {};
+  for (const [k, loc] of Object.entries(localidades)) {
+    if (loc.estacion_hidrometrica_asociada === 'Barranqueras') {
+      const altura = LECTURA_PORTAL_VILELAS.altura_m;
+      out[k] = {
+        ...loc,
+        nivel_metros: altura,
+        umbral_alerta: LECTURA_PORTAL_VILELAS.umbral_alerta_m,
+        umbral_evacuacion: LECTURA_PORTAL_VILELAS.umbral_evacuacion_m,
+        estado: altura >= LECTURA_PORTAL_VILELAS.umbral_evacuacion_m ? 'EVACUACION' : altura >= LECTURA_PORTAL_VILELAS.umbral_alerta_m ? 'ALERTA' : loc.estado,
+        fuente: 'Hidroalerta Vilelas (portal), carga manual',
+      };
+    } else {
+      out[k] = loc;
+    }
+  }
+  return out;
+}
