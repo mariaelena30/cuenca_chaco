@@ -29,6 +29,7 @@ import { HydroTrends } from './components/HydroTrends';
 import { BasinDetailModal } from './components/BasinDetailModal';
 import { AyudaEmergencia } from './components/AyudaEmergencia';
 import MapasVulnerabilidad from './components/MapasVulnerabilidad';
+import MapaAreasAfectadas from './components/MapaAreasAfectadas';
 import { IdiomaProvider, useIdioma } from './i18n';
 import { AvisosOficiales } from './components/AvisosOficiales';
 // Barrios RENABAP (Barranqueras + Vilelas) fusionados con los que ya
@@ -192,6 +193,8 @@ function AppContenido() {
             reportes={[]}
           />
         )}
+
+        {activeTab === 'vulnerabilidad' && <MapaAreasAfectadas />}
 
         {activeTab === 'recursos' && <RecursosComunidad localidades={localidades} />}
 
