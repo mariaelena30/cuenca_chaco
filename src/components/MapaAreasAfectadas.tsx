@@ -9,6 +9,7 @@ const CENTRO: [number, number] = [-27.475, -58.96];
 const CAPAS = [
   { url: '/mapas/chaco.geojson', nombre: 'Provincia del Chaco', estilo: { color: '#334155', weight: 1, fillOpacity: 0.03 } },
   { url: '/mapas/zona_20km_limite_chaco.geojson', nombre: 'Zona a 20 km del límite', estilo: { color: '#f59e0b', weight: 1, dashArray: '4 4', fillColor: '#fde68a', fillOpacity: 0.25 } },
+  { url: '/mapas/cuarteles_chaco_20km.geojson', nombre: 'Cuarteles de bomberos', estilo: {} },
   { url: '/mapas/areas_afectadas.geojson', nombre: 'Áreas afectadas por la crecida', estilo: { color: '#1d4ed8', weight: 1, fillColor: '#2563eb', fillOpacity: 0.55 } },
 ];
 
@@ -32,7 +33,17 @@ export const MapaAreasAfectadas: React.FC = () => {
           return r.json();
         })
         .then((geojson) => {
-          L.geoJSON(geojson, { style: capa.estilo }).addTo(mapa).bindTooltip(capa.nombre);
+          const capaLeaflet = L.geoJSON(geojson, {
+            style: capa.estilo,
+            pointToLayer: (_feature, latlng) =>
+              L.circleMarker(latlng, { radius: 6, color: '#ffffff', weight: 1, fillColor: '#b91c1c', fillOpacity: 1 }),
+            onEachFeature: (feature, layer) => {
+              const nombre = feature.properties?.nombre;
+              if (nombre) layer.bindTooltip(String(nombre));
+            },
+          });
+          capaLeaflet.addTo(mapa);
+          if (capa.url.includes('cuarteles')) capaLeaflet.bringToFront();
           if (capa.url.includes('areas_afectadas')) setAreasDisponibles(true);
         })
         .catch(() => {
