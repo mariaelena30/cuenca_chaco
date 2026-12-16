@@ -21,30 +21,14 @@ function hayHistorialSuficiente(lecturas: { fecha: string; altura_m: number }[])
   return (ultima - primera) / 3600000 >= HORAS_MINIMAS_PARA_TENDENCIA;
 }
 
-// Fórmula de Kirpich (1940): Tc [minutos] = 0.0195 · L^0.77 · S^-0.385
-// con L = longitud del cauce en METROS y S = pendiente media en m/m.
-// Devuelve horas. Es una estimación orientativa: la fórmula nació para
-// cuencas chicas, y en cuencas muy grandes y llanas solo sirve de referencia.
-function tiempoConcentracionKirpichHoras(longitudKm: number, pendiente: number): number | null {
-  if (!(longitudKm > 0) || !(pendiente > 0)) return null;
-  const minutos = 0.0195 * Math.pow(longitudKm * 1000, 0.77) * Math.pow(pendiente, -0.385);
-  const horas = minutos / 60;
-  return Number.isFinite(horas) ? Number(horas.toFixed(1)) : null;
-}
-
 export const HydroTrends: React.FC<HydroTrendsProps> = ({ estaciones, crecidasHistoricas }) => {
   const [selectedStationId, setSelectedStationId] = useState<string>(
     estaciones[0]?.id || 'est_barranqueras'
   );
 
-  // Simulador de Kirpich
-  const [simLongitudKm, setSimLongitudKm] = useState<number>(180);
-  const [simPendiente, setSimPendiente] = useState<number>(0.00025);
-
   const selectedEstacion =
     estaciones.find((e) => e.id === selectedStationId) || estaciones[0];
 
-  const calculatedSimTc = tiempoConcentracionKirpichHoras(simLongitudKm, simPendiente);
 
   // ---- Cálculos de la estación seleccionada (todo sale del histórico) ----
   const historico = selectedEstacion ? selectedEstacion.historico : [];
@@ -291,86 +275,6 @@ export const HydroTrends: React.FC<HydroTrendsProps> = ({ estaciones, crecidasHi
             </div>
           </div>
         )}
-      </section>
-
-      {/* Calculadora del tiempo de concentración (fórmula de Kirpich) */}
-      <section className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6">
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <span className="text-xs uppercase tracking-wider text-cyan-400 font-bold">
-              HIDRÁULICA COMPUTACIONAL APLICADA
-            </span>
-            <h3 className="text-xl font-bold text-white">
-              ⏱️ Tiempo de Concentración de Cuenca (Fórmula de Kirpich)
-            </h3>
-          </div>
-          <Calculator className="w-5 h-5 text-indigo-400" />
-        </div>
-
-        <p className="text-xs text-slate-400 mb-3 max-w-3xl">
-          El tiempo de concentración (Tc) es el tiempo que tarda una gota de lluvia caída en el punto
-          hidráulicamente más alejado de la cuenca en llegar al punto de desagüe. Se calcula con la
-          fórmula de Kirpich: <span className="font-mono">Tc = 0,0195 · L^0,77 · S^-0,385</span> (Tc en
-          minutos, L en metros y S en m/m).
-        </p>
-        <p className="text-xs text-amber-300/90 mb-6 max-w-3xl">
-          Es una estimación orientativa: la fórmula fue pensada para cuencas chicas, y en cuencas muy
-          grandes y llanas como las del Chaco solo sirve como referencia, no como un valor medido.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 bg-slate-950/80 p-5 rounded-xl border border-slate-800/80">
-          <div>
-            <label className="text-xs text-slate-300 font-medium block mb-2">
-              Longitud Axial del Río Principal (L): <b className="text-cyan-400">{simLongitudKm} km</b>
-            </label>
-            <input
-              type="range"
-              min="20"
-              max="500"
-              step="5"
-              value={simLongitudKm}
-              onChange={(e) => setSimLongitudKm(Number(e.target.value))}
-              className="w-full accent-cyan-500 cursor-pointer"
-            />
-            <div className="flex justify-between text-[10px] text-slate-500 mt-1 font-mono">
-              <span>Tragadero (88km)</span>
-              <span>Negro-Salado (183km)</span>
-              <span>Bermejo (491km)</span>
-            </div>
-          </div>
-
-          <div>
-            <label className="text-xs text-slate-300 font-medium block mb-2">
-              Pendiente Media del Cauce (S): <b className="text-indigo-400">{(simPendiente * 1000).toFixed(2)} m/km</b>
-            </label>
-            <input
-              type="range"
-              min="0.0001"
-              max="0.001"
-              step="0.00005"
-              value={simPendiente}
-              onChange={(e) => setSimPendiente(Number(e.target.value))}
-              className="w-full accent-indigo-500 cursor-pointer"
-            />
-            <div className="flex justify-between text-[10px] text-slate-500 mt-1 font-mono">
-              <span>0.10 m/km (Extremadamente plano)</span>
-              <span>1.0 m/km (Suave)</span>
-            </div>
-          </div>
-
-          <div className="bg-slate-900 p-4 rounded-xl border border-slate-800 flex flex-col justify-center items-center text-center">
-            <span className="text-[11px] text-slate-400">Tiempo de Concentración Estimado (Tc)</span>
-            <span className="text-3xl font-black text-white font-mono my-1 text-cyan-400">
-              {calculatedSimTc !== null ? calculatedSimTc : 's/d'}{' '}
-              <span className="text-sm font-normal text-slate-400">horas</span>
-            </span>
-            <span className="text-xs text-slate-400">
-              {calculatedSimTc !== null
-                ? `~${(calculatedSimTc / 24).toFixed(1)} días para que el agua del punto más lejano llegue a la salida`
-                : 'Revisá los valores ingresados'}
-            </span>
-          </div>
-        </div>
       </section>
 
       {/* Historical Floods Reference (1982-2023) */}
