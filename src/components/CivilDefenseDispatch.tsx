@@ -84,7 +84,7 @@ export const CivilDefenseDispatch: React.FC<CivilDefenseDispatchProps> = ({
   const [broadcastType, setBroadcastType] = useState<'ALERTA_TEMPRANA' | 'EVACUACION' | 'INFORMATIVO' | 'CORTES_RUTAS'>('ALERTA_TEMPRANA');
   const [broadcastTarget, setBroadcastTarget] = useState<string>('Pobladores Ribereños / Zonas Bajas');
   const [broadcastText, setBroadcastText] = useState<string>(
-    'ALERTA BOMBEROS BARRANQUERAS: Río Paraná en cota de vigilancia. Mantenerse informados y despejar desagües pluviales. Emergencias 100 / 103.'
+    'ALERTA BOMBEROS BARRANQUERAS: Río Paraná en cota de vigilancia. Mantenerse informados y despejar desagües pluviales. Emergencias 103.'
   );
   const [broadcastSuccess, setBroadcastSuccess] = useState<boolean>(false);
 

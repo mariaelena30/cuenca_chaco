@@ -101,7 +101,6 @@ const FICHAS: Ficha[] = [
 
 const LLAMADAS: { numero: string; texto: string; href: string; estilo: string }[] = [
   { numero: '911', texto: 'Emergencias', href: 'tel:911', estilo: 'bg-rose-700 hover:bg-rose-600' },
-  { numero: '105', texto: 'Animales', href: 'tel:105', estilo: 'bg-sky-700 hover:bg-sky-600' },
 ];
 
 export const PrimerosAuxiliosAnimales: React.FC = () => {

@@ -114,7 +114,7 @@ export const EmergencyContactsModal: React.FC<EmergencyContactsModalProps> = ({
               { id: 'BARRANQUERAS', label: '⚓ Barranqueras' },
               { id: 'DEFENSA_CIVIL', label: '🛡️ Defensa Civil' },
               { id: 'BOMBEROS', label: '🚒 Bomberos' },
-              { id: 'PREFECTURA', label: '🚢 Prefectura (106)' },
+              { id: 'PREFECTURA', label: '🚢 Prefectura' },
               { id: 'SALUD', label: '🚑 Salud / SAME' },
             ].map((f) => (
               <button

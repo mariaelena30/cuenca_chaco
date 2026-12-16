@@ -16,7 +16,8 @@ import { COORDENADAS_RESPALDO } from '../data/chacoData';
 
 // Número de WhatsApp de emergencia: CONFIRMAR que sea real y que alguien lo atienda.
 // Si no hay uno, dejalo vacío ('') y el botón no se muestra.
-const WHATSAPP_NUMERO: string = '5493624780000';
+// Sin número de WhatsApp verificado: el botón queda oculto.
+const WHATSAPP_NUMERO: string = '';
 
 const LOCALIDADES_SOS = [
   { clave: 'barranqueras', nombre: 'Barranqueras' },

@@ -28,46 +28,4 @@ export const LOCALIDADES_AYUDA: { clave: string; nombre: string }[] = [
 ];
 
 export const CONTACTOS_MUNICIPALES: ContactoMunicipal[] = [
-  {
-    id: 'barranqueras_centro_monitoreo',
-    localidad: 'barranqueras',
-    nombre: 'Centro de Monitoreo (guardia 24 hs)',
-    telefono: '3624-5676100',
-    descripcion: 'Emergencias por lluvias o anegamientos',
-    // PENDIENTE: el número tiene 11 cifras (los demás tienen 10). Llamar,
-    // corregirlo y recién ahí poner confirmado: true.
-    confirmado: false,
-    fuente: 'Municipalidad de Barranqueras',
-    fecha: '03/10/2026',
-  },
-  {
-    id: 'barranqueras_servicios_publicos',
-    localidad: 'barranqueras',
-    nombre: 'Servicios Públicos',
-    telefono: '362-4814532',
-    descripcion: 'Emergencias por lluvias o anegamientos',
-    confirmado: true,
-    fuente: 'Municipalidad de Barranqueras',
-    fecha: '03/10/2026',
-  },
-  {
-    id: 'barranqueras_proteccion_civil',
-    localidad: 'barranqueras',
-    nombre: 'Protección Civil Municipal',
-    telefono: '362-5730601',
-    descripcion: 'Emergencias por lluvias o anegamientos',
-    confirmado: true,
-    fuente: 'Municipalidad de Barranqueras',
-    fecha: '03/10/2026',
-  },
-  {
-    id: 'barranqueras_atencion_vecino',
-    localidad: 'barranqueras',
-    nombre: 'Atención al Vecino',
-    telefono: '362-5730602',
-    descripcion: 'Consultas y reclamos por lluvias o anegamientos',
-    confirmado: true,
-    fuente: 'Municipalidad de Barranqueras',
-    fecha: '03/10/2026',
-  },
 ];

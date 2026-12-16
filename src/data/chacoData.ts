@@ -832,7 +832,7 @@ export const CENTROS_EVACUACION_DATA: CentroEvacuacion[] = [
     personasAlojadadas: 0,
     servicios: ['Dormitorios con camas', 'Cocina comunitaria', 'Puesto médico 24h', 'Generador eléctrico', 'Depósito de víveres'],
     responsable: 'Comandante Gustavo Santo (Defensa Civil)',
-    telefono: '3624-421234',
+    telefono: '',
     abierto: true,
   },
   {
@@ -846,7 +846,7 @@ export const CENTROS_EVACUACION_DATA: CentroEvacuacion[] = [
     personasAlojadadas: 0,
     servicios: ['Aulas acondicionadas', 'Sanitarios completos', 'Asistencia psicológica', 'Alimentación caliente'],
     responsable: 'Suboficial Myriam Benítez (Bomberos Voluntarios)',
-    telefono: '3624-480100',
+    telefono: '',
     abierto: true,
   },
   {
@@ -860,7 +860,7 @@ export const CENTROS_EVACUACION_DATA: CentroEvacuacion[] = [
     personasAlojadadas: 0,
     servicios: ['Agua potable', 'Enfermería', 'Espacio para resguardo de mascotas', 'Electricidad de emergencia'],
     responsable: 'Dirección de Acción Social Vilelas',
-    telefono: '3624-482200',
+    telefono: '',
     abierto: true,
   },
   {
@@ -874,7 +874,7 @@ export const CENTROS_EVACUACION_DATA: CentroEvacuacion[] = [
     personasAlojadadas: 14,
     servicios: ['Enfermería comunitaria', 'Radio VHF de emergencia', 'Potabilización de agua', 'Raciones de emergencia'],
     responsable: 'Comité de Emergencia El Impenetrable',
-    telefono: '3644-490010',
+    telefono: '',
     abierto: true,
   },
   {
@@ -888,7 +888,7 @@ export const CENTROS_EVACUACION_DATA: CentroEvacuacion[] = [
     personasAlojadadas: 0,
     servicios: ['Refugio en cota alta', 'Grupo electrógeno', 'Enfermería y botiquín'],
     responsable: 'Prefectura Isla del Cerrito / Municipio',
-    telefono: '3624-496020',
+    telefono: '',
     abierto: true,
   },
 ];
@@ -942,43 +942,7 @@ export const RECURSOS_OPERATIVOS_DATA: RecursoOperativo[] = [
   },
 ];
 
-export const TICKETS_SOS_INICIALES: TicketSOS[] = [
-  {
-    id: 'sos_101',
-    timestamp: '2026-08-22T06:40:00Z',
-    nombre: 'Familia González',
-    telefono: '3624-789012',
-    localidad: 'Barranqueras',
-    direccion: 'Barrio San Pedro Pescador, Manzana 4 Casa 12',
-    lat: -27.4612,
-    lon: -58.8675,
-    personasAfectadas: 5,
-    personasVulnerables: { ninos: 2, ancianos: 1, movilidadReducida: 0 },
-    alturaAguaCm: 25,
-    nivelUrgencia: 'ALTO',
-    requiere: ['BOTE_ZODIAK', 'ASISTENCIA_MEDICA'],
-    estado: 'PENDIENTE',
-    notasDespacho: 'El camino vecinal está anegado. Se requiere aproximación fluvial con lancha.',
-  },
-  {
-    id: 'sos_102',
-    timestamp: '2026-08-22T07:15:00Z',
-    nombre: 'Comunidad Wichí Paraje Tres Pozos',
-    telefono: '3644-321456',
-    localidad: 'El Sauzalito',
-    direccion: 'Paraje Tres Pozos a 8km al norte de El Sauzalito',
-    lat: -24.3950,
-    lon: -61.6400,
-    personasAfectadas: 18,
-    personasVulnerables: { ninos: 7, ancianos: 4, movilidadReducida: 1 },
-    alturaAguaCm: 40,
-    nivelUrgencia: 'CRITICO',
-    requiere: ['CAMION_4X4', 'VIVERES_AGUA', 'ASISTENCIA_MEDICA'],
-    estado: 'DESPACHADO',
-    unidadAsignada: 'Brigada Forestal y Acuática El Impenetrable',
-    notasDespacho: 'Móvil 4x4 en camino con víveres, pastillas potabilizadoras y botiquín de emergencia.',
-  },
-];
+export const TICKETS_SOS_INICIALES: TicketSOS[] = [];
 
 export const REPORTES_CIUDADANOS_INICIALES: ReporteCiudadano[] = [
   {
@@ -1098,7 +1062,7 @@ export const KANBAN_TASKS_INICIALES: KanbanTask[] = [
   {
     id: 'k_6',
     titulo: 'Protocolo de enlace rápido para botón SOS ciudadano',
-    descripcion: 'Conectar formulario georreferenciado con derivación automática a mesa de guardia de Bomberos 100.',
+    descripcion: 'Conectar formulario georreferenciado con derivación automática a mesa de guardia de Bomberos.',
     prioridad: 'ALTA',
     estado: 'DONE',
     categoria: 'DEFENSA_CIVIL',
@@ -1194,166 +1158,32 @@ export const ESTACIONES_BOMBEO_DATA: EstacionBombeo[] = [
   },
 ];
 
-export const MENSAJES_DIFUSION_INICIALES: MensajeDifusion[] = [
-  {
-    id: 'msg_1',
-    timestamp: '2026-08-22 07:15 ART',
-    tipo: 'ALERTA_TEMPRANA',
-    canal: 'SMS_RURAL',
-    destinatarios_segmento: 'Pobladores Ribereños Bermejo Superior (El Sauzalito / Vizcachera)',
-    destinatarios_conteo: 1420,
-    mensaje: 'AVISO APA: Río Bermejo en cota 3.10m con tasa de ascenso +15cm/día. Asegurar animales en zonas altas. Ante emergencias acudir a Policía o Defensa Civil 103.',
-    autor: 'Operador de Turno APA Chaco',
-    estado: 'ENVIADO',
-  },
-  {
-    id: 'msg_2',
-    timestamp: '2026-08-22 06:40 ART',
-    tipo: 'INFORMATIVO',
-    canal: 'TELEGRAM_DEFENSA_CIVIL',
-    destinatarios_segmento: 'Comité de Crisis Provincial (Defensa Civil, Bomberos, Intendencias)',
-    destinatarios_conteo: 185,
-    mensaje: 'SITREP #04: Sistema de defensas del AMGR funcionando con normalidad. Bombas en espera activa. Lluvia acumulada 24h: 22.4 mm.',
-    autor: 'Comandancia Central 103',
-    estado: 'ENVIADO',
-  },
-];
+export const MENSAJES_DIFUSION_INICIALES: MensajeDifusion[] = [];
 
-export const CONTACTOS_EMERGENCIA = [
+export interface ContactoEmergenciaDato {
+  entidad: string;
+  telefono: string;
+  telefonoAlt?: string;
+  localidad: string;
+  descripcion: string;
+  tipo: string;
+  whatsapp?: string;
+}
+
+export const CONTACTOS_EMERGENCIA: ContactoEmergenciaDato[] = [
   {
     entidad: 'Defensa Civil Provincial (Chaco)',
     telefono: '103',
-    telefonoAlt: '(0362) 4453535',
     localidad: 'Provincial',
     descripcion: 'Coordinación general de emergencias, inundaciones y evacuación 24hs.',
     tipo: 'DEFENSA_CIVIL',
-    whatsapp: '3625-299957',
-  },
-  {
-    entidad: 'Defensa Civil / Guardia Barranqueras',
-    telefono: '(0362) 4484751',
-    telefonoAlt: '3624-383177',
-    localidad: 'Barranqueras',
-    descripcion: 'Guardia activa de emergencias municipales y anegamientos en Barranqueras.',
-    tipo: 'DEFENSA_CIVIL',
-    whatsapp: '3625-162913',
-  },
-  {
-    entidad: 'Defensa Civil Municipal Resistencia',
-    telefono: '103',
-    telefonoAlt: '(0362) 5299957',
-    localidad: 'Resistencia',
-    descripcion: 'Comando de emergencias y reclamos pluviales en Resistencia.',
-    tipo: 'DEFENSA_CIVIL',
-    whatsapp: '3625-162913',
-  },
-  {
-    entidad: 'Bomberos de la Policía - Barranqueras',
-    telefono: '100',
-    telefonoAlt: '(0362) 4480000',
-    localidad: 'Barranqueras',
-    descripcion: 'División Bomberos Policía de Barranqueras (rescates e intervenciones).',
-    tipo: 'BOMBEROS',
-  },
-  {
-    entidad: 'Bomberos Voluntarios de Barranqueras',
-    telefono: '(0362) 4485555',
-    telefonoAlt: '3624-780000',
-    localidad: 'Barranqueras',
-    descripcion: 'Cuartel de Bomberos Voluntarios de Barranqueras.',
-    tipo: 'BOMBEROS',
-    whatsapp: '3624-780000',
-  },
-  {
-    entidad: 'Bomberos de la Policía del Chaco (Central)',
-    telefono: '100',
-    telefonoAlt: '(0362) 4434100',
-    localidad: 'Resistencia',
-    descripcion: 'Cuartel Central de Bomberos de Resistencia y Gran Resistencia.',
-    tipo: 'BOMBEROS',
-  },
-  {
-    entidad: 'Bomberos Voluntarios San Fernando (Resistencia)',
-    telefono: '(0362) 4422222',
-    telefonoAlt: '3624-422222',
-    localidad: 'Resistencia',
-    descripcion: 'Asociación Bomberos Voluntarios San Fernando (Gran Resistencia).',
-    tipo: 'BOMBEROS',
-    whatsapp: '3624-422222',
-  },
-  {
-    entidad: 'Prefectura Naval Argentina (Barranqueras)',
-    telefono: '106',
-    telefonoAlt: '(0362) 4480003 / 4480004',
-    localidad: 'Barranqueras',
-    descripcion: 'Emergencias náuticas, patrullaje fluvial y rescate costero en el Río Paraná y Riacho Barranqueras.',
-    tipo: 'PREFECTURA',
   },
   {
     entidad: 'Policía del Chaco (Emergencias)',
     telefono: '911',
-    telefonoAlt: '(0362) 4453400',
     localidad: 'Provincial',
     descripcion: 'Central de despacho policial, auxilio, seguridad y corte de arterias anegadas.',
     tipo: 'POLICIA',
-  },
-  {
-    entidad: 'Emergencias Médicas (SAME / UCCH)',
-    telefono: '107',
-    telefonoAlt: '(0362) 4453500',
-    localidad: 'Gran Resistencia',
-    descripcion: 'Atención prehospitalaria de urgencia y traslados en ambulancia.',
-    tipo: 'SALUD',
-  },
-  {
-    entidad: 'Hospital Eva Perón (Barranqueras)',
-    telefono: '(0362) 4480111',
-    telefonoAlt: '(0362) 4480222',
-    localidad: 'Barranqueras',
-    descripcion: 'Guardia médica y emergencias hospitalarias de Barranqueras.',
-    tipo: 'SALUD',
-  },
-  {
-    entidad: 'Hospital Julio C. Perrando (Resistencia)',
-    telefono: '(0362) 4457200',
-    telefonoAlt: '(0362) 4457201',
-    localidad: 'Resistencia',
-    descripcion: 'Hospital de Alta Complejidad y Centro de Trauma Provincial.',
-    tipo: 'SALUD',
-  },
-  {
-    entidad: 'Línea 108 (Asistencia Social y Vulnerabilidad)',
-    telefono: '108',
-    telefonoAlt: '0800-888-0108',
-    localidad: 'Provincial',
-    descripcion: 'Contención social, abrigo y asistencia a personas en situación de calle o anegamiento.',
-    tipo: 'SOCIAL',
-  },
-  {
-    entidad: 'Guardia de Diques y Estaciones de Bombeo',
-    telefono: '(0362) 4421250',
-    telefonoAlt: '(0362) 4419998',
-    localidad: 'Gran Resistencia',
-    descripcion: 'Operación técnica de compuertas, diques reguladores y bombeo.',
-    tipo: 'HIDRAULICA',
-  },
-  {
-    entidad: 'SAMEEP (Guardia de Agua Potable y Cloacas)',
-    telefono: '0800-444-0310',
-    telefonoAlt: '(0362) 4415555',
-    localidad: 'Provincial',
-    descripcion: 'Reclamos de servicio, rotura de cañerías y provisión en emergencia.',
-    tipo: 'SERVICIOS',
-    whatsapp: '3624-687626',
-  },
-  {
-    entidad: 'SECHEEP (Guardia de Riesgo Eléctrico)',
-    telefono: '0800-7777-732',
-    telefonoAlt: '(0362) 4440000',
-    localidad: 'Provincial',
-    descripcion: 'Cables caídos, postes con riesgo y cortes preventivos por agua.',
-    tipo: 'SERVICIOS',
-    whatsapp: '3624-377044',
   },
 ];
 
