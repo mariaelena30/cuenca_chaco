@@ -16,7 +16,8 @@ export const LecturaPortalVilelas: React.FC = () => {
     <section className="bg-slate-900/60 p-4 rounded-xl border border-slate-800/60" style={{ boxSizing: 'border-box', maxWidth: '100%' }}>
       <h2 className="text-base font-bold text-white mb-1">Lectura del portal de Puerto Vilelas</h2>
       <p className="text-xs text-slate-400 mb-3">
-        Dato copiado a mano del portal oficial. No es en vivo: el portal dice que se actualiza cada 2 horas.
+        Fuente principal: Hidroalerta Vilelas (se actualiza cada 2 horas). Carga manual, no es en vivo.
+        Respaldo: INA, que a veces no responde los fines de semana y puede estar desactualizado.
       </p>
 
       <p className="text-sm text-slate-200">
