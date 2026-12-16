@@ -15,3 +15,30 @@ export const LECTURA_PORTAL_VILELAS = {
   fuente: 'Hidroalerta Vilelas · Municipalidad de Puerto Vilelas',
   url: 'https://hidrometro.concejovilelas.com/',
 };
+
+// Estado de caminos y barrios que muestra el portal (copiado a mano).
+export type EstadoZonaPortal = 'CORTADO' | 'ALERTA' | 'EVACUACIÓN';
+export const ZONAS_PORTAL_VILELAS: { nombre: string; estado: EstadoZonaPortal }[] = [
+  { nombre: 'Isla Soto · Camino', estado: 'CORTADO' },
+  { nombre: 'Cinco Bocas · Camino por Carbonilla', estado: 'CORTADO' },
+  { nombre: 'Cinco Bocas · Camino costero', estado: 'CORTADO' },
+  { nombre: 'Tacuarí · Camino', estado: 'ALERTA' },
+  { nombre: 'Paranacito · Camino', estado: 'CORTADO' },
+  { nombre: 'Barrio Plomo Norte · Ingreso por el Riacho Arazá', estado: 'EVACUACIÓN' },
+  { nombre: 'Tres Bocas · Camino costero', estado: 'ALERTA' },
+];
+
+// Devuelve las cuencas con el río Paraná tomado del portal de Vilelas.
+export function aplicarLecturaPortal<T extends Record<string, { nivel_actual_m: number | null; umbral_alerta: number | null; umbral_evacuacion: number | null }>>(cuencas: T): T {
+  const parana = cuencas['parana'];
+  if (!parana) return cuencas;
+  return {
+    ...cuencas,
+    parana: {
+      ...parana,
+      nivel_actual_m: LECTURA_PORTAL_VILELAS.altura_m,
+      umbral_alerta: LECTURA_PORTAL_VILELAS.umbral_alerta_m,
+      umbral_evacuacion: LECTURA_PORTAL_VILELAS.umbral_evacuacion_m,
+    },
+  };
+}
