@@ -3,15 +3,15 @@
 // NO es una conexión en vivo: hay que actualizar estos valores a mano.
 export const LECTURA_PORTAL_VILELAS = {
   estacion: 'Río Paraná en Puerto Barranqueras',
-  altura_m: 6.88,
+  altura_m: 7.12,
   // Hora de actualización que muestra el portal (GMT-3).
-  actualizado: '2026-12-16T20:00:00-03:00',
+  actualizado: '2026-12-17T16:00:00-03:00',
   umbral_alerta_m: 6.0,
   umbral_evacuacion_m: 6.5,
   estado_portal: 'EVACUACIÓN',
-  variacion: 'Crece 3 cm desde la lectura anterior (2 h)',
+  variacion: 'Crece 4 cm desde la lectura anterior (4 h)',
   // Momento en que se copió el dato (GMT-3).
-  copiado: '2026-12-17T02:06:00-03:00',
+  copiado: '2026-12-17T17:35:00-03:00',
   fuente: 'Hidroalerta Vilelas · Municipalidad de Puerto Vilelas',
   url: 'https://hidrometro.concejovilelas.com/',
 };
@@ -25,7 +25,7 @@ export const ZONAS_PORTAL_VILELAS: { nombre: string; estado: EstadoZonaPortal }[
   { nombre: 'Tacuarí · Camino', estado: 'ALERTA' },
   { nombre: 'Paranacito · Camino', estado: 'CORTADO' },
   { nombre: 'Barrio Plomo Norte · Ingreso por el Riacho Arazá', estado: 'EVACUACIÓN' },
-  { nombre: 'Tres Bocas · Camino costero', estado: 'ALERTA' },
+  { nombre: 'Tres Bocas · Camino costero', estado: 'CORTADO' },
 ];
 
 // Río Paraguay en Puerto Bermejo: lectura del 15/12/2026 según la página
