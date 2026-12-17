@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { LECTURA_PORTAL_VILELAS as L, ZONAS_PORTAL_VILELAS } from '../data/lecturaPortalVilelas';
+import { LECTURA_PORTAL_VILELAS as L, ZONAS_PORTAL_VILELAS, AVISO_INA_CITADO as AVISO } from '../data/lecturaPortalVilelas';
 
 const horasDesde = (iso: string): number => (Date.now() - new Date(iso).getTime()) / 3_600_000;
 
@@ -77,6 +77,21 @@ export const LecturaPortalVilelas: React.FC = () => {
         Estado según el portal: {L.estado_portal}
       </p>
       <p className="text-xs text-slate-400 mt-1">{L.variacion}</p>
+
+      <div className="mt-4 rounded-lg border border-slate-600 bg-slate-800/60 p-3">
+        <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Pronóstico citado (no es medición propia)</h3>
+        <p className="text-xs text-slate-200 leading-relaxed">{AVISO.texto}</p>
+        <ul className="text-xs text-slate-300 mt-2 space-y-0.5">
+          {AVISO.pronostico.map((p) => (
+            <li key={p.fecha}>
+              {new Date(p.fecha + 'T12:00:00').toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit' })}: {coma(p.altura_m)} m
+            </li>
+          ))}
+        </ul>
+        <p className="text-[11px] text-slate-500 mt-2">
+          Aviso emitido el {fechaCorta(AVISO.emitido)}. Fuente: {AVISO.fuente}. Revisar con el INA y la Municipalidad.
+        </p>
+      </div>
 
       <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider mt-4 mb-2">Zonas y caminos (según el portal)</h3>
       <ul className="space-y-1.5">

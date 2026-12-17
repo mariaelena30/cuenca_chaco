@@ -102,3 +102,17 @@ export function aplicarLecturaPortalLocalidades<T extends { estacion_hidrometric
   }
   return out;
 }
+
+// Pronóstico que el portal de Vilelas cita de un aviso del INA (publicado el 14/12/2026).
+// Es un pronóstico de terceros, no una medición ni un dato propio del sitio.
+export const AVISO_INA_CITADO = {
+  emitido: '2026-12-14T18:06:00-03:00',
+  texto:
+    'Según Informe del INA (Instituto Nacional del Agua), el Río Paraná podrá alcanzar los 6,46 m en Barranqueras el 15/12/26 y 7,37 m para el 22 de diciembre.',
+  fuente: 'Hidroalerta Vilelas, sección "Avisos oficiales" (cita al INA)',
+  url: 'https://hidrometro.concejovilelas.com/',
+  pronostico: [
+    { fecha: '2026-12-15', altura_m: 6.46 },
+    { fecha: '2026-12-22', altura_m: 7.37 },
+  ],
+};
