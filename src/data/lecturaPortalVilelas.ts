@@ -62,15 +62,22 @@ export function aplicarLecturaPortal<T extends Record<string, { nivel_actual_m: 
 }
 
 // Estación de Barranqueras con la lectura del portal (solo el valor actual y los umbrales).
-export function aplicarLecturaPortalEstaciones<T extends { id: string; altura_actual_m: number; nivel_alerta_m: number; nivel_evacuacion_m: number }>(estaciones: T[]): T[] {
+export function aplicarLecturaPortalEstaciones<T extends { id: string; historico?: { fecha: string; altura_m: number }[] }>(estaciones: T[]): T[] {
   return estaciones.map((e) => {
-    if (e.id === 'est_barranqueras')
+    if (e.id === 'est_barranqueras') {
+      const actualizado = LECTURA_PORTAL_VILELAS.actualizado;
+      const previas = (e.historico ?? []).filter((h) => new Date(h.fecha).getTime() < new Date(actualizado).getTime());
       return {
         ...e,
         altura_actual_m: LECTURA_PORTAL_VILELAS.altura_m,
+        altura_anterior_m: 7.08, // portal: "crece 4 cm desde la lectura anterior"
+        tendencia_texto: 'creciendo (+0.04 m, según portal de Vilelas)',
         nivel_alerta_m: LECTURA_PORTAL_VILELAS.umbral_alerta_m,
         nivel_evacuacion_m: LECTURA_PORTAL_VILELAS.umbral_evacuacion_m,
+        timestamp_consulta: LECTURA_PORTAL_VILELAS.copiado,
+        historico: [...previas, { fecha: actualizado, altura_m: LECTURA_PORTAL_VILELAS.altura_m }],
       };
+    }
     if (e.id === 'est_puerto_bermejo')
       return {
         ...e,

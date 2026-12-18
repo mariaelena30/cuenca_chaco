@@ -8,12 +8,12 @@ const fechaCorta = (iso: string): string =>
 
 const coma = (n: number): string => n.toFixed(2).replace('.', ',');
 
-const colorEstado = (estado: string): string =>
-  estado === 'EVACUACIÓN' || estado === 'CORTADO'
-    ? 'bg-red-900/60 text-red-300 border-red-500/60'
-    : estado === 'ALERTA'
-    ? 'bg-amber-900/50 text-amber-300 border-amber-500/60'
-    : 'bg-slate-800 text-slate-300 border-slate-600';
+const estiloEstado = (estado: string): string =>
+  estado === 'EVACUACIÓN'
+    ? 'border-red-600 bg-red-950 text-red-200'
+    : estado === 'CORTADO'
+    ? 'border-red-500/70 bg-red-900/40 text-red-200'
+    : 'border-amber-500/70 bg-amber-900/30 text-amber-200';
 
 const CADA_HORAS = 2;
 
@@ -94,11 +94,11 @@ export const LecturaPortalVilelas: React.FC = () => {
       </div>
 
       <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider mt-4 mb-2">Zonas y caminos (según el portal)</h3>
-      <ul className="space-y-1.5">
+      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
         {ZONAS_PORTAL_VILELAS.map((z) => (
-          <li key={z.nombre} className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs ${colorEstado(z.estado)}`}>
-            <span className="text-slate-100">{z.nombre}</span>
-            <span className="font-bold whitespace-nowrap">{z.estado}</span>
+          <li key={z.nombre} className={`flex items-center justify-between gap-2 rounded-md border px-2 py-1 ${estiloEstado(z.estado)}`}>
+            <span className="text-[11px] leading-tight truncate" title={z.nombre}>{z.nombre}</span>
+            <span className="text-[10px] font-bold uppercase whitespace-nowrap">{z.estado}</span>
           </li>
         ))}
       </ul>

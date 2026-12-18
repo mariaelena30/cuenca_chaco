@@ -5,7 +5,6 @@ import { Cuenca, Localidad, EstacionHidrometrica, BarrioVulnerable, TicketSOS, R
 
 // Importaciones estándar del mapa de Claude
 import { MapaAreasAfectadas } from './MapaAreasAfectadas';
-import { ProyeccionCrecida } from './ProyeccionCrecida';
 import { LecturaPortalVilelas } from './LecturaPortalVilelas';
 import { MapaInfraestructura } from './MapaInfraestructura';
 
@@ -273,8 +272,6 @@ export const MapasVulnerabilidad: React.FC<Props> = ({
       <MapaAreasAfectadas />
 
       <LecturaPortalVilelas />
-
-      <ProyeccionCrecida />
 
       {/* ⚠️ MAPA 2: GRAN RESISTENCIA (Resistencia, Barranqueras, Fontana, Puerto Vilelas) */}
       <section className="bg-slate-900/60 p-4 rounded-xl border border-slate-800/60">
