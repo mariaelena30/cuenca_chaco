@@ -125,3 +125,19 @@ export const AVISO_INA_CITADO = {
     { fecha: '2026-12-22', altura_m: 7.37 },
   ],
 };
+
+// Parte oficial del Comité de Emergencia (Gobierno del Chaco). La publicación no indica fecha.
+export const PARTE_COMITE_EMERGENCIA = {
+  fuente: 'Comité de Emergencia, Gobierno del Chaco (publicación sin fecha visible)',
+  rios: [
+    { nombre: 'Río Paraná', altura_m: 7.59, tendencia: 'Estacionario' },
+    { nombre: 'Río Paraguay', altura_m: 8.51, tendencia: 'Estacionario' },
+  ],
+  localidades: [
+    'Antequeras', 'Isla Santa Rosa', 'Las Tres Bocas', 'Cinco Bocas', 'Isla Soto', 'Isla del Cerrito',
+    'Colonia Tacuarí', 'El Paranacito', 'Puerto Vilelas', 'Barranqueras', 'Puerto Bermejo',
+    'Puerto Bermejo Viejo', 'Colonia Benítez', 'Puerto Eva Perón', 'General Vedia', 'La Leonesa',
+    'Tres Horquetas', 'Lapacho', 'Las Palmas', 'Colonia Cancha Larga', 'El Palmar', 'Yatay', 'La Isla',
+    'Luni', 'Avellaneda', 'Limita', 'Florodora', 'Basail (área rural)',
+  ],
+};

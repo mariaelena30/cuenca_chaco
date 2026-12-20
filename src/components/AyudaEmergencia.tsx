@@ -10,6 +10,7 @@ interface AyudaEmergenciaProps {
 }
 
 const NUMEROS_NACIONALES: { numero: string; clave: ClaveTexto; estilo: string }[] = [
+  { numero: '100', clave: 'ayuda.bomberos', estilo: 'bg-rose-700 hover:bg-rose-600' },
   { numero: '103', clave: 'ayuda.defensaCivil', estilo: 'bg-amber-700 hover:bg-amber-600' },
   { numero: '911', clave: 'ayuda.policia', estilo: 'bg-slate-700 hover:bg-slate-600' },
 ];
