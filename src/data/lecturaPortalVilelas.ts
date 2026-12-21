@@ -3,17 +3,17 @@
 // NO es una conexión en vivo: hay que actualizar estos valores a mano.
 export const LECTURA_PORTAL_VILELAS = {
   estacion: 'Río Paraná en Puerto Barranqueras',
-  altura_m: 7.61,
+  altura_m: 7.79,
   // Cambio que informa el portal respecto de la lectura anterior.
-  cambio_m: 0.01,
+  cambio_m: 0,
   // Hora de actualización que muestra el portal (GMT-3).
-  actualizado: '2026-12-19T14:00:00-03:00',
+  actualizado: '2026-12-21T06:00:00-03:00',
   umbral_alerta_m: 6.0,
   umbral_evacuacion_m: 6.5,
   estado_portal: 'EVACUACIÓN',
-  variacion: 'Crece 1 cm desde la lectura anterior (2 h)',
+  variacion: 'Estacionado desde la lectura anterior (2 h)',
   // Momento en que se copió el dato (GMT-3).
-  copiado: '2026-12-19T14:23:00-03:00',
+  copiado: '2026-12-21T08:56:00-03:00',
   fuente: 'Hidroalerta Vilelas · Municipalidad de Puerto Vilelas',
   url: 'https://hidrometro.concejovilelas.com/',
 };
@@ -30,14 +30,14 @@ export const ZONAS_PORTAL_VILELAS: { nombre: string; estado: EstadoZonaPortal }[
   { nombre: 'Tres Bocas · Camino costero', estado: 'CORTADO' },
 ];
 
-// Río Paraguay en Puerto Bermejo: lectura del 15/12/2026 según la página
+// Río Paraguay en Puerto Bermejo: lectura del 20/12/2026 según la página
 // agrofy (que cita INA / Prefectura). No es el portal de Vilelas.
 export const LECTURA_PARAGUAY = {
-  altura_m: 6.45,
-  fecha: '2026-12-15',
+  altura_m: 7.52,
+  fecha: '2026-12-20',
   umbral_alerta_m: 6.5,
   umbral_evacuacion_m: 7.0,
-  fuente: 'agrofy (cita INA / Prefectura), lectura del 15/12/2026',
+  fuente: 'agrofy (cita INA / Prefectura), lectura del 20/12/2026',
   url: 'https://news.agrofy.com.ar/altura-de-los-rios/bermejo',
 };
 
@@ -73,7 +73,9 @@ export function aplicarLecturaPortalEstaciones<T extends { id: string; historico
         ...e,
         altura_actual_m: LECTURA_PORTAL_VILELAS.altura_m,
         altura_anterior_m: LECTURA_PORTAL_VILELAS.altura_m - LECTURA_PORTAL_VILELAS.cambio_m,
-        tendencia_texto: `creciendo (+${LECTURA_PORTAL_VILELAS.cambio_m.toFixed(2)} m, según portal de Vilelas)`,
+        tendencia_texto: LECTURA_PORTAL_VILELAS.cambio_m > 0
+          ? `creciendo (+${LECTURA_PORTAL_VILELAS.cambio_m.toFixed(2)} m, según portal de Vilelas)`
+          : 'estacionario (según portal de Vilelas)',
         nivel_alerta_m: LECTURA_PORTAL_VILELAS.umbral_alerta_m,
         nivel_evacuacion_m: LECTURA_PORTAL_VILELAS.umbral_evacuacion_m,
         timestamp_consulta: LECTURA_PORTAL_VILELAS.copiado,
@@ -112,19 +114,6 @@ export function aplicarLecturaPortalLocalidades<T extends { estacion_hidrometric
   return out;
 }
 
-// Pronóstico que el portal de Vilelas cita de un aviso del INA (publicado el 14/12/2026).
-// Es un pronóstico de terceros, no una medición ni un dato propio del sitio.
-export const AVISO_INA_CITADO = {
-  emitido: '2026-12-14T18:06:00-03:00',
-  texto:
-    'Según Informe del INA (Instituto Nacional del Agua), el Río Paraná podrá alcanzar los 6,46 m en Barranqueras el 15/12/26 y 7,37 m para el 22 de diciembre.',
-  fuente: 'Hidroalerta Vilelas, sección "Avisos oficiales" (cita al INA)',
-  url: 'https://hidrometro.concejovilelas.com/',
-  pronostico: [
-    { fecha: '2026-12-15', altura_m: 6.46 },
-    { fecha: '2026-12-22', altura_m: 7.37 },
-  ],
-};
 
 // Parte oficial del Comité de Emergencia (Gobierno del Chaco). La publicación no indica fecha.
 export const PARTE_COMITE_EMERGENCIA = {
