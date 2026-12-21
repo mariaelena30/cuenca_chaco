@@ -28,4 +28,34 @@ export const LOCALIDADES_AYUDA: { clave: string; nombre: string }[] = [
 ];
 
 export const CONTACTOS_MUNICIPALES: ContactoMunicipal[] = [
+  {
+    id: 'barranqueras_asistencia_1',
+    localidad: 'barranqueras',
+    nombre: 'Municipalidad de Barranqueras (asistencia)',
+    telefono: '3625730602',
+    descripcion: 'Número para requerir asistencia ante la crecida.',
+    confirmado: true,
+    fuente: 'Municipalidad de Barranqueras (publicación del 21/12/2026, verificado por la usuaria)',
+    fecha: '2026-12-21',
+  },
+  {
+    id: 'barranqueras_asistencia_2',
+    localidad: 'barranqueras',
+    nombre: 'Municipalidad de Barranqueras (asistencia)',
+    telefono: '3625730601',
+    descripcion: 'Número para requerir asistencia ante la crecida.',
+    confirmado: true,
+    fuente: 'Municipalidad de Barranqueras (publicación del 21/12/2026, verificado por la usuaria)',
+    fecha: '2026-12-21',
+  },
+  {
+    id: 'barranqueras_traslado_bienes',
+    localidad: 'barranqueras',
+    nombre: 'Municipalidad de Barranqueras (traslado de bienes muebles)',
+    telefono: '3624022468',
+    descripcion: 'Para requerir el traslado de bienes muebles ante situaciones de riesgo por la crecida.',
+    confirmado: true,
+    fuente: 'Municipalidad de Barranqueras (publicación del 21/12/2026, verificado por la usuaria)',
+    fecha: '2026-12-21',
+  },
 ];
