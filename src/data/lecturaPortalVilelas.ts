@@ -30,15 +30,16 @@ export const ZONAS_PORTAL_VILELAS: { nombre: string; estado: EstadoZonaPortal }[
   { nombre: 'Tres Bocas · Camino costero', estado: 'CORTADO' },
 ];
 
-// Río Paraguay en Puerto Bermejo: lectura del 20/12/2026 según la página
-// agrofy (que cita INA / Prefectura). No es el portal de Vilelas.
+// Río Paraguay: lectura del Comité de Emergencia (publicación del 19/12/2026, 12:00, estacionario).
+// Los umbrales 6,50 / 7,00 vienen de agrofy (que cita INA / Prefectura); el Comité no los publica.
+// No es el portal de Vilelas.
 export const LECTURA_PARAGUAY = {
-  altura_m: 7.52,
-  fecha: '2026-12-20',
+  altura_m: 8.71,
+  fecha: '2026-12-19',
   umbral_alerta_m: 6.5,
   umbral_evacuacion_m: 7.0,
-  fuente: 'agrofy (cita INA / Prefectura), lectura del 20/12/2026',
-  url: 'https://news.agrofy.com.ar/altura-de-los-rios/bermejo',
+  fuente: 'Comité de Emergencia, Gobierno del Chaco (19/12/2026 12:00, estacionario). Umbrales: agrofy (cita INA / Prefectura)',
+  url: 'https://www.instagram.com/comitedeemergencia.chaco/',
 };
 
 // Devuelve las cuencas con el río Paraná tomado del portal de Vilelas.
