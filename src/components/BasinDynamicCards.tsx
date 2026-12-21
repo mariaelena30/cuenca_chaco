@@ -24,7 +24,9 @@ export const BasinDynamicCards: React.FC<BasinDynamicCardsProps> = ({
   const [selectedCuencaTab, setSelectedCuencaTab] = useState<string>('todas');
   const [expandedCardId, setExpandedCardId] = useState<string | null>(null);
 
-  const basinList = Object.values(cuencas) as Cuenca[];
+  // Solo se muestran cuencas con dato verificado. Bermejo y Río Negro se ocultan.
+  const CUENCAS_OCULTAS = ['bermejo', 'rio_negro'];
+  const basinList = (Object.values(cuencas) as Cuenca[]).filter((c) => !CUENCAS_OCULTAS.includes(c.id));
 
   const filteredBasins = basinList.filter((c) => {
     if (selectedCuencaTab === 'todas') return true;
@@ -54,7 +56,7 @@ export const BasinDynamicCards: React.FC<BasinDynamicCardsProps> = ({
             </span>
           </div>
           <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
-            Las 4 Cuencas Hidrográficas del Chaco
+            Cuencas
           </h2>
           <p className="text-xs text-slate-400 max-w-2xl leading-relaxed">
             Monitoreo hidrométrico oficial en tiempo real, caracterización morfométrica multivariable y estado de alerta de ríos y riachos.
@@ -71,7 +73,7 @@ export const BasinDynamicCards: React.FC<BasinDynamicCardsProps> = ({
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
-            Todas (4)
+            Todas
           </button>
           <button
             onClick={() => setSelectedCuencaTab('parana')}
@@ -85,17 +87,6 @@ export const BasinDynamicCards: React.FC<BasinDynamicCardsProps> = ({
             <span>Río Paraná</span>
           </button>
           <button
-            onClick={() => setSelectedCuencaTab('bermejo')}
-            className={`px-2.5 py-1.5 rounded-lg font-medium transition-all cursor-pointer flex items-center gap-1.5 ${
-              selectedCuencaTab === 'bermejo'
-                ? 'bg-amber-950/80 text-amber-200 border border-amber-700/60 font-bold shadow-sm'
-                : 'text-slate-400 hover:text-amber-300'
-            }`}
-          >
-            <span className="w-2 h-2 rounded-full bg-amber-400" />
-            <span>Río Bermejo</span>
-          </button>
-          <button
             onClick={() => setSelectedCuencaTab('paraguay')}
             className={`px-2.5 py-1.5 rounded-lg font-medium transition-all cursor-pointer flex items-center gap-1.5 ${
               selectedCuencaTab === 'paraguay'
@@ -105,17 +96,6 @@ export const BasinDynamicCards: React.FC<BasinDynamicCardsProps> = ({
           >
             <span className="w-2 h-2 rounded-full bg-indigo-400" />
             <span>Río Paraguay</span>
-          </button>
-          <button
-            onClick={() => setSelectedCuencaTab('rio_negro')}
-            className={`px-2.5 py-1.5 rounded-lg font-medium transition-all cursor-pointer flex items-center gap-1.5 ${
-              selectedCuencaTab === 'rio_negro'
-                ? 'bg-slate-700/80 text-slate-200 border border-slate-600/60 font-bold shadow-sm'
-                : 'text-slate-400 hover:text-slate-300'
-            }`}
-          >
-            <span className="w-2 h-2 rounded-full bg-slate-400" />
-            <span>Río Negro</span>
           </button>
         </div>
       </div>
