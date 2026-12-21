@@ -30,15 +30,15 @@ export const ZONAS_PORTAL_VILELAS: { nombre: string; estado: EstadoZonaPortal }[
   { nombre: 'Tres Bocas · Camino costero', estado: 'CORTADO' },
 ];
 
-// Río Paraguay: lectura del Comité de Emergencia (publicación del 19/12/2026, 12:00, estacionario).
+// Río Paraguay: lectura del Comité de Emergencia (publicación del 21/12/2026, 12:30, crece).
 // Los umbrales 6,50 / 7,00 vienen de agrofy (que cita INA / Prefectura); el Comité no los publica.
 // No es el portal de Vilelas.
 export const LECTURA_PARAGUAY = {
-  altura_m: 8.71,
-  fecha: '2026-12-19',
+  altura_m: 8.78,
+  fecha: '2026-12-21',
   umbral_alerta_m: 6.5,
   umbral_evacuacion_m: 7.0,
-  fuente: 'Comité de Emergencia, Gobierno del Chaco (19/12/2026 12:00, estacionario). Umbrales: agrofy (cita INA / Prefectura)',
+  fuente: 'Comité de Emergencia, Gobierno del Chaco (21/12/2026 12:30, crece). Umbrales: agrofy (cita INA / Prefectura)',
   url: 'https://www.instagram.com/comitedeemergencia.chaco/',
 };
 
