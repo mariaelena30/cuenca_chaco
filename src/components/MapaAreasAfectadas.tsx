@@ -69,7 +69,7 @@ export const MapaAreasAfectadas: React.FC = () => {
       </h2>
       <p style={{ fontSize: 'clamp(0.8rem, 3.5vw, 0.9rem)', marginBottom: '10px', lineHeight: 1.4 }}>
         {areasDisponibles
-          ? 'PRELIMINAR, SIN VALIDAR: agua nueva estimada con Sentinel-1 (19/09/2026 y 25/10/2026). No usar para decisiones operativas hasta su validación.'
+          ? 'PRELIMINAR, SIN VALIDAR: agua nueva estimada con Sentinel-1 (25/10/2026). No usar para decisiones operativas hasta su validación.'
           : 'Áreas afectadas: pendiente de procesamiento con imágenes Sentinel-1. Se mostrarán acá cuando estén cargadas.'}
       </p>
       <div
