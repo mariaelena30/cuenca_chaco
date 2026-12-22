@@ -268,12 +268,24 @@ export const MapasVulnerabilidad: React.FC<Props> = ({
 
   return (
     <div className="space-y-10">
-      {/* 🗺️ MAPA 1: ÁREAS AFECTADAS (Barranqueras, Puerto Vilelas, Resistencia) */}
-      <MapaAreasAfectadas />
+      {/* 1. INFORMACIÓN DE ZONAS VULNERABLES */}
+      <div className="space-y-4">
+        <h2 className="text-sm font-bold uppercase tracking-wider text-slate-300 px-1">
+          Información de zonas vulnerables
+        </h2>
+        <LecturaPortalVilelas />
+      </div>
 
-      <LecturaPortalVilelas />
+      {/* 2. MAPAS DE ZONAS VULNERABLES */}
+      <div className="space-y-4">
+        <h2 className="text-sm font-bold uppercase tracking-wider text-slate-300 px-1">
+          Mapas de zonas vulnerables
+        </h2>
 
-      {/* ⚠️ MAPA 2: GRAN RESISTENCIA (Resistencia, Barranqueras, Fontana, Puerto Vilelas) */}
+        {/* 🗺️ MAPA 1: ÁREAS AFECTADAS (Barranqueras, Puerto Vilelas, Resistencia) */}
+        <MapaAreasAfectadas />
+
+        {/* ⚠️ MAPA 2: GRAN RESISTENCIA (Resistencia, Barranqueras, Fontana, Puerto Vilelas) */}
       <section className="bg-slate-900/60 p-4 rounded-xl border border-slate-800/60">
         <div className="mb-4">
           <h2 className="text-base font-bold text-red-400 flex items-center gap-2">
@@ -376,6 +388,7 @@ export const MapasVulnerabilidad: React.FC<Props> = ({
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 };
