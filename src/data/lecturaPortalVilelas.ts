@@ -118,16 +118,30 @@ export function aplicarLecturaPortalLocalidades<T extends { estacion_hidrometric
 
 // Parte oficial del Comité de Emergencia (Gobierno del Chaco). La publicación no indica fecha.
 export const PARTE_COMITE_EMERGENCIA = {
-  fuente: 'Comité de Emergencia, Gobierno del Chaco (publicación sin fecha visible)',
+  fuente: 'Comité de Emergencia, Gobierno del Chaco (publicación del 21/12/2026, 12:30)',
+  alerta: 'ALERTA AMARILLA por crecida de ríos (21/12, 12:30)',
   rios: [
-    { nombre: 'Río Paraná', altura_m: 7.59, tendencia: 'Estacionario' },
-    { nombre: 'Río Paraguay', altura_m: 8.51, tendencia: 'Estacionario' },
+    { nombre: 'Río Paraná', altura_m: 7.79, tendencia: 'Crece' },
+    { nombre: 'Río Paraguay', altura_m: 8.78, tendencia: 'Crece' },
   ],
-  localidades: [
-    'Antequeras', 'Isla Santa Rosa', 'Las Tres Bocas', 'Cinco Bocas', 'Isla Soto', 'Isla del Cerrito',
-    'Colonia Tacuarí', 'El Paranacito', 'Puerto Vilelas', 'Barranqueras', 'Puerto Bermejo',
-    'Puerto Bermejo Viejo', 'Colonia Benítez', 'Puerto Eva Perón', 'General Vedia', 'La Leonesa',
-    'Tres Horquetas', 'Lapacho', 'Las Palmas', 'Colonia Cancha Larga', 'El Palmar', 'Yatay', 'La Isla',
-    'Luni', 'Avellaneda', 'Limita', 'Florodora', 'Basail (área rural)',
+  localidades: ['Margarita Belén'],
+};
+
+// Caminos con circulación interrumpida según el Comité (publicación del 22/12/2026).
+export const CAMINOS_COMITE_22_12 = {
+  fuente: 'Comité de Emergencia, Gobierno del Chaco (alerta por desvíos y circulación, 22/12/2026)',
+  tramos: [
+    'Ruta Provincial N.º 63 desde RN N.º 16 a Isla del Cerrito',
+    'Camino costero desde la Isla del Cerrito a Las Palmas',
+    'RP N.º 1 antes del Puente Luzuriaga hasta El Tropezón',
+    'RP N.º 62 camino a los parajes Tres y Cinco Bocas',
+    'RP N.º 62 camino hacia isla El Soto y balneario El Paranacito',
+    'RP N.º 39 antes de intersección con R.P. N.º 63, acceso a puente San Pedro',
+    'Barrio Plomo Norte, ingreso por el riacho Arazá',
+    'Zona de Camino Costero Colonia Tacuarí',
+    'RP N.º 69, corte parcial luego de pasar Colonia Tacuarí',
+    'RP N.º 47, segunda acceso a Pampa Almirón',
+    'RP N.º 30, entre el acceso a Laguna Limpia y la Estancia Las Tablas',
+    'RP N.º 3, Puerto Bermejo Nuevo y Puerto Bermejo Viejo',
   ],
 };

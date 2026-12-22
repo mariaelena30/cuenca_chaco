@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { LECTURA_PORTAL_VILELAS as L, ZONAS_PORTAL_VILELAS, PARTE_COMITE_EMERGENCIA as PARTE } from '../data/lecturaPortalVilelas';
+import { LECTURA_PORTAL_VILELAS as L, ZONAS_PORTAL_VILELAS, PARTE_COMITE_EMERGENCIA as PARTE, CAMINOS_COMITE_22_12 as CAMINOS } from '../data/lecturaPortalVilelas';
 
 const horasDesde = (iso: string): number => (Date.now() - new Date(iso).getTime()) / 3_600_000;
 
@@ -80,6 +80,7 @@ export const LecturaPortalVilelas: React.FC = () => {
 
       <div className="mt-4 rounded-lg border border-slate-600 bg-slate-800/60 p-3">
         <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Parte del Comité de Emergencia</h3>
+        <p className="text-[11px] font-bold text-yellow-300 mb-1">{PARTE.alerta}</p>
         <ul className="text-xs text-slate-200 space-y-0.5">
           {PARTE.rios.map((r) => (
             <li key={r.nombre}>{r.nombre}: {coma(r.altura_m)} m ({r.tendencia.toLowerCase()})</li>
@@ -88,6 +89,16 @@ export const LecturaPortalVilelas: React.FC = () => {
         <p className="text-[11px] text-slate-400 mt-2">Localidades y parajes afectados:</p>
         <p className="text-[11px] text-slate-300 leading-relaxed">{PARTE.localidades.join(' · ')}</p>
         <p className="text-[11px] text-slate-500 mt-2">Fuente: {PARTE.fuente}.</p>
+      </div>
+
+      <div className="mt-3 rounded-lg border border-slate-600 bg-slate-800/60 p-3">
+        <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Caminos con circulación interrumpida (Comité, 22/12)</h3>
+        <ul className="text-[11px] text-slate-200 space-y-0.5 list-disc pl-4">
+          {CAMINOS.tramos.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+        <p className="text-[11px] text-slate-500 mt-2">Fuente: {CAMINOS.fuente}.</p>
       </div>
 
       <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider mt-4 mb-2">Zonas y caminos (según el portal)</h3>
