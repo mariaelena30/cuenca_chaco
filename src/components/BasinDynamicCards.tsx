@@ -17,6 +17,9 @@ interface BasinDynamicCardsProps {
   onSelectCuenca: (cuenca: Cuenca) => void;
 }
 
+// Cifras morfométricas (Kc, Kf, Rc, Tc, áreas de subcuencas): ocultas hasta tener fuente verificada para cada una.
+const MOSTRAR_MORFOMETRIA = false;
+
 export const BasinDynamicCards: React.FC<BasinDynamicCardsProps> = ({
   cuencas,
   onSelectCuenca,
@@ -250,6 +253,7 @@ export const BasinDynamicCards: React.FC<BasinDynamicCardsProps> = ({
                 </div>
 
                 {/* Morphometric Highlights Bar */}
+                {MOSTRAR_MORFOMETRIA && (
                 <div className="hidden sm:grid grid-cols-2 gap-2 text-xs mb-3">
                   <div className="p-2 rounded-lg bg-slate-950/60 border border-slate-800/80 flex items-center gap-2">
                     <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
@@ -271,6 +275,7 @@ export const BasinDynamicCards: React.FC<BasinDynamicCardsProps> = ({
                     </div>
                   </div>
                 </div>
+                )}
 
                 {/* Expanded Details Section */}
                 {isExpanded && (
@@ -285,6 +290,8 @@ export const BasinDynamicCards: React.FC<BasinDynamicCardsProps> = ({
                       </p>
                     </div>
 
+                    {MOSTRAR_MORFOMETRIA && (
+                    <>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
                       <div className="p-2 rounded bg-slate-950/70 border border-slate-800">
                         <span className="text-[10px] text-slate-400 block">Área Cuenca</span>
@@ -321,6 +328,8 @@ export const BasinDynamicCards: React.FC<BasinDynamicCardsProps> = ({
                           ))}
                         </div>
                       </div>
+                    )}
+                    </>
                     )}
 
                     <div className="text-xs text-slate-400">

@@ -17,6 +17,9 @@ interface BasinDetailModalProps {
   onClose: () => void;
 }
 
+// Cifras morfométricas (Kc, Kf, Rc, Tc, áreas de subcuencas): ocultas hasta tener fuente verificada para cada una.
+const MOSTRAR_MORFOMETRIA = false;
+
 export const BasinDetailModal: React.FC<BasinDetailModalProps> = ({ cuenca, onClose }) => {
   if (!cuenca) return null;
 
@@ -71,6 +74,8 @@ export const BasinDetailModal: React.FC<BasinDetailModalProps> = ({ cuenca, onCl
           </div>
         </div>
 
+        {MOSTRAR_MORFOMETRIA && (
+        <>
         {/* Morphometric Parameters Grid */}
         <div>
           <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider mb-3 flex items-center gap-1.5">
@@ -140,6 +145,8 @@ export const BasinDetailModal: React.FC<BasinDetailModalProps> = ({ cuenca, onCl
             </div>
           </div>
         </div>
+        </>
+        )}
 
         {/* Hydrological Behavior Analysis */}
         <div className="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-2">
@@ -152,6 +159,8 @@ export const BasinDetailModal: React.FC<BasinDetailModalProps> = ({ cuenca, onCl
           </p>
         </div>
 
+        {MOSTRAR_MORFOMETRIA && (
+        <>
         {/* Subcuencas y Sistemas Tributarios Interiores */}
         {cuenca.subcuencas_tributarias && cuenca.subcuencas_tributarias.length > 0 && (
           <div className="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-2.5">
@@ -180,6 +189,8 @@ export const BasinDetailModal: React.FC<BasinDetailModalProps> = ({ cuenca, onCl
               ))}
             </div>
           </div>
+        )}
+        </>
         )}
 
         {/* Tributaries and Departments */}
