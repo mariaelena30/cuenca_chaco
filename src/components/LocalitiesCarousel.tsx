@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
 import { Localidad } from '../types';
+
+// Solo se muestran en acceso rápido las localidades con lectura verificada (Vilelas / Comité).
+const LOCALIDADES_CON_DATO = ['resistencia', 'barranqueras', 'puerto_vilelas'];
 import {
   MapPin,
   CloudRain,
@@ -277,10 +280,10 @@ export const LocalitiesCarousel: React.FC<LocalitiesCarouselProps> = ({
       {/* Ultra-compact Quick Tap Strip for All 12 Localities */}
       <div className="space-y-1.5 pt-1">
         <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-          Acceso rápido a las 12 localidades del Chaco:
+          Acceso rápido (localidades con dato verificado):
         </span>
         <div className="flex flex-wrap gap-1.5">
-          {locList.map((loc) => {
+          {locList.filter((loc) => LOCALIDADES_CON_DATO.includes(loc.id)).map((loc) => {
             const isSelected = loc.id === selectedId;
             const isLocAtencion = loc.fase_calculada === 'ATENCION' || loc.id === 'el_sauzalito';
             const basinStyle = getBasinColor(loc.cuenca_clave);

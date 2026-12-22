@@ -228,10 +228,6 @@ export const LocalidadDetailModal: React.FC<LocalidadDetailModalProps> = ({
                 <span className="font-bold text-amber-400 text-sm">100</span>
               </div>
               <div className="p-2 rounded bg-slate-900/80 border border-slate-800 text-center">
-                <span className="text-[10px] text-slate-400 block">Prefectura</span>
-                <span className="font-bold text-cyan-400 text-sm">106</span>
-              </div>
-              <div className="p-2 rounded bg-slate-900/80 border border-slate-800 text-center">
                 <span className="text-[10px] text-slate-400 block">Emergencias Médicas</span>
                 <span className="font-bold text-emerald-400 text-sm">107</span>
               </div>

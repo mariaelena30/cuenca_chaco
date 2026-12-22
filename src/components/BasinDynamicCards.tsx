@@ -204,7 +204,7 @@ export const BasinDynamicCards: React.FC<BasinDynamicCardsProps> = ({
             >
               <div>
                 {/* Top Type Tag & Status */}
-                <div className="flex items-center justify-between gap-2 mb-2">
+                <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2">
                   <div className="flex items-center gap-1.5">
                     <span className={`w-2 h-2 rounded-full ${basinTheme.dotColor}`} />
                     <span className={`text-[10px] font-mono px-2 py-0.5 rounded border font-semibold ${basinTheme.badgeBg}`}>
@@ -250,7 +250,7 @@ export const BasinDynamicCards: React.FC<BasinDynamicCardsProps> = ({
                 </div>
 
                 {/* Morphometric Highlights Bar */}
-                <div className="grid grid-cols-2 gap-2 text-xs mb-3">
+                <div className="hidden sm:grid grid-cols-2 gap-2 text-xs mb-3">
                   <div className="p-2 rounded-lg bg-slate-950/60 border border-slate-800/80 flex items-center gap-2">
                     <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                     <div>
@@ -344,7 +344,8 @@ export const BasinDynamicCards: React.FC<BasinDynamicCardsProps> = ({
                     </>
                   ) : (
                     <>
-                      <span>Detalles morfométricos</span>
+                      <span className="sm:hidden">Detalles</span>
+                      <span className="hidden sm:inline">Detalles morfométricos</span>
                       <ChevronDown className="w-3.5 h-3.5" />
                     </>
                   )}
@@ -352,9 +353,10 @@ export const BasinDynamicCards: React.FC<BasinDynamicCardsProps> = ({
 
                 <button
                   onClick={() => onSelectCuenca(c)}
-                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 transition-colors text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-sm"
+                  className="px-2 sm:px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 transition-colors text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-sm"
                 >
-                  <span>Ficha Técnica</span>
+                  <span className="sm:hidden">Ficha</span>
+                  <span className="hidden sm:inline">Ficha Técnica</span>
                   <ArrowRight className="w-3 h-3" />
                 </button>
               </div>

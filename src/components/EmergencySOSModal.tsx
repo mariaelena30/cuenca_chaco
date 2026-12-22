@@ -216,13 +216,6 @@ export const EmergencySOSModal: React.FC<EmergencySOSModalProps> = ({
               <Phone className="w-3 h-3" />
               <span>Def. Civil 103</span>
             </a>
-            <a
-              href="tel:106"
-              className="flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg bg-sky-700 hover:bg-sky-600 text-white font-bold text-xs transition-colors"
-            >
-              <Phone className="w-3 h-3" />
-              <span>Prefectura 106</span>
-            </a>
             {WHATSAPP_NUMERO !== '' && (
               <a
                 href={`https://wa.me/${WHATSAPP_NUMERO}`}
