@@ -3,17 +3,17 @@
 // NO es una conexión en vivo: hay que actualizar estos valores a mano.
 export const LECTURA_PORTAL_VILELAS = {
   estacion: 'Río Paraná en Puerto Barranqueras',
-  altura_m: 7.81,
+  altura_m: 7.90,
   // Cambio que informa el portal respecto de la lectura anterior.
   cambio_m: 0,
   // Hora de actualización que muestra el portal (GMT-3).
-  actualizado: '2026-12-21T16:00:00-03:00',
+  actualizado: '2026-12-22T14:00:00-03:00',
   umbral_alerta_m: 6.0,
   umbral_evacuacion_m: 6.5,
   estado_portal: 'EVACUACIÓN',
   variacion: 'Estacionado desde la lectura anterior (2 h)',
   // Momento en que se copió el dato (GMT-3).
-  copiado: '2026-12-21T17:25:00-03:00',
+  copiado: '2026-12-22T17:18:00-03:00',
   fuente: 'Hidroalerta Vilelas · Municipalidad de Puerto Vilelas',
   url: 'https://hidrometro.concejovilelas.com/',
 };
@@ -24,7 +24,7 @@ export const ZONAS_PORTAL_VILELAS: { nombre: string; estado: EstadoZonaPortal }[
   { nombre: 'Isla Soto · Camino', estado: 'CORTADO' },
   { nombre: 'Cinco Bocas · Camino por Carbonilla', estado: 'CORTADO' },
   { nombre: 'Cinco Bocas · Camino costero', estado: 'CORTADO' },
-  { nombre: 'Tacuarí · Camino', estado: 'ALERTA' },
+  { nombre: 'Tacuarí · Camino', estado: 'CORTADO' },
   { nombre: 'Paranacito · Camino', estado: 'CORTADO' },
   { nombre: 'Barrio Plomo Norte · Ingreso por el Riacho Arazá', estado: 'EVACUACIÓN' },
   { nombre: 'Tres Bocas · Camino costero', estado: 'CORTADO' },

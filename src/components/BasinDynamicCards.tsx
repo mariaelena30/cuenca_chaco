@@ -101,7 +101,7 @@ export const BasinDynamicCards: React.FC<BasinDynamicCardsProps> = ({
       </div>
 
       {/* Dynamic Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+      <div className="grid grid-cols-2 gap-3 sm:gap-3.5 lg:grid-cols-3 xl:grid-cols-4">
         {filteredBasins.map((c) => {
           const isExpanded = expandedCardId === c.id;
 
