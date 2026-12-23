@@ -266,10 +266,28 @@ export const MapasVulnerabilidad: React.FC<Props> = ({
   }, [camara]);
 
   const pendientes = ticketsSOS.filter((t) => t.estado === 'PENDIENTE');
+  const [subvista, setSubvista] = useState<'info' | 'mapas'>('info');
 
   return (
     <div className="space-y-10">
+      <div className="flex gap-2">
+        {(['info', 'mapas'] as const).map((v) => (
+          <button
+            key={v}
+            onClick={() => setSubvista(v)}
+            className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider border transition-colors ${
+              subvista === v
+                ? 'bg-sky-600 border-sky-500 text-white'
+                : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500'
+            }`}
+          >
+            {v === 'info' ? 'Información' : 'Mapas'}
+          </button>
+        ))}
+      </div>
+
       {/* 1. INFORMACIÓN DE ZONAS VULNERABLES */}
+      {subvista === 'info' && (
       <div className="space-y-4">
         <h2 className="text-sm font-bold uppercase tracking-wider text-slate-300 px-1">
           Información de zonas vulnerables
@@ -278,7 +296,10 @@ export const MapasVulnerabilidad: React.FC<Props> = ({
         <ResistenciaComiteMunicipal />
       </div>
 
+      )}
+
       {/* 2. MAPAS DE ZONAS VULNERABLES */}
+      {subvista === 'mapas' && (
       <div className="space-y-4">
         <h2 className="text-sm font-bold uppercase tracking-wider text-slate-300 px-1">
           Mapas de zonas vulnerables
@@ -391,6 +412,7 @@ export const MapasVulnerabilidad: React.FC<Props> = ({
         </div>
       </section>
       </div>
+      )}
     </div>
   );
 };

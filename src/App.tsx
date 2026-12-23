@@ -56,7 +56,9 @@ function AppContenido() {
   const [localidades, setLocalidades] = useState<Record<string, Localidad>>(() => aplicarLecturaPortalLocalidades(LOCALIDADES_DETALLE));
   const [barrios, setBarrios] = useState<Record<string, BarrioVulnerable>>(BARRIOS_INICIALES);
   const [estaciones, setEstaciones] = useState<EstacionHidrometrica[]>(() => aplicarLecturaPortalEstaciones(ESTACIONES_HIDROMETRICAS));
-  const [crecidasHistoricas] = useState<CrecidaHistorica[]>(CRECIDAS_HISTORICAS);
+  // Crecidas históricas ocultas: los datos no tienen fuente verificada ni están actualizados.
+  // Para volver a mostrarlas, cambiar a useState<CrecidaHistorica[]>(CRECIDAS_HISTORICAS).
+  const [crecidasHistoricas] = useState<CrecidaHistorica[]>([]);
   const [alertasSMN, setAlertasSMN] = useState<EstadoAlertasSMN>({
     alertas: [],
     cantidad: 0,
