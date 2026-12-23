@@ -23,7 +23,7 @@
  * si fueran actuales. Al subir a v2 se borra ese cache viejo.
  */
 
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = 'v3';
 const CACHE_NAME = `portal-hidrico-chaco-${CACHE_VERSION}`;
 
 // El "cascaron" de la app: lo minimo para que abra y muestre algo,
