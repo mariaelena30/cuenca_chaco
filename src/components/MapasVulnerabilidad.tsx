@@ -6,7 +6,6 @@ import { Cuenca, Localidad, EstacionHidrometrica, BarrioVulnerable, TicketSOS, R
 // Importaciones estándar del mapa de Claude
 import { MapaAreasAfectadas } from './MapaAreasAfectadas';
 import { LecturaPortalVilelas } from './LecturaPortalVilelas';
-import { FuentesYMetodo } from './FuentesYMetodo';
 import { MapaInfraestructura } from './MapaInfraestructura';
 
 // Este proyecto usa Leaflet puro (`leaflet`), no el wrapper `react-leaflet`
@@ -275,7 +274,6 @@ export const MapasVulnerabilidad: React.FC<Props> = ({
           Información de zonas vulnerables
         </h2>
         <LecturaPortalVilelas />
-        <FuentesYMetodo />
       </div>
 
       {/* 2. MAPAS DE ZONAS VULNERABLES */}
@@ -300,9 +298,9 @@ export const MapasVulnerabilidad: React.FC<Props> = ({
           </p>
         </div>
 
-        <div className="flex flex-col lg:flex-row h-[600px] bg-slate-950 border border-slate-800 rounded-xl overflow-hidden font-sans">
+        <div className="flex flex-col-reverse lg:flex-row h-auto lg:h-[600px] bg-slate-950 border border-slate-800 rounded-xl overflow-hidden font-sans">
           {/* PANEL LATERAL */}
-          <div className="w-full lg:w-[340px] p-5 overflow-y-auto border-r border-slate-800 bg-slate-900/50 flex flex-col gap-5">
+          <div className="w-full lg:w-[340px] max-h-[320px] lg:max-h-none p-4 lg:p-5 overflow-y-auto border-t lg:border-t-0 lg:border-r border-slate-800 bg-slate-900/50 flex flex-col gap-4 lg:gap-5">
             <div
               className="p-4 rounded-lg bg-slate-900 border-l-[6px]"
               style={{ borderLeftColor: colorEstado }}
@@ -385,8 +383,8 @@ export const MapasVulnerabilidad: React.FC<Props> = ({
           </div>
 
           {/* PAÑO GEOGRÁFICO */}
-          <div className="flex-1 relative bg-slate-950">
-            <div ref={mapContainerRef} className="w-full h-full" />
+          <div className="flex-1 relative bg-slate-950 h-[360px] lg:h-auto min-h-[360px]">
+            <div ref={mapContainerRef} className="absolute inset-0" />
           </div>
         </div>
       </section>
