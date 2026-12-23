@@ -65,6 +65,21 @@ function AppContenido() {
 
   // Estado real de la conexión con el backend
   const [backendOnline, setBackendOnline] = useState<boolean>(true);
+  // Estado del navegador (sin señal o modo avión). Se combina con el backend.
+  const [navegadorOnline, setNavegadorOnline] = useState<boolean>(
+    typeof navigator === 'undefined' ? true : navigator.onLine
+  );
+  useEffect(() => {
+    const alConectar = () => setNavegadorOnline(true);
+    const alDesconectar = () => setNavegadorOnline(false);
+    window.addEventListener('online', alConectar);
+    window.addEventListener('offline', alDesconectar);
+    return () => {
+      window.removeEventListener('online', alConectar);
+      window.removeEventListener('offline', alDesconectar);
+    };
+  }, []);
+  const estaConectado = navegadorOnline && backendOnline;
   const [ultimaSync, setUltimaSync] = useState<string>('');
 
   // Ventanas
@@ -144,7 +159,7 @@ function AppContenido() {
           activeTab={activeTab}
           setActiveTab={setActiveTab}
           onOpenAyuda={() => setAyudaAbierta(true)}
-          backendOnline={backendOnline}
+          backendOnline={estaConectado}
           ultimaSync={ultimaSync}
           niveles={nivelesRapidos}
         />
@@ -214,10 +229,10 @@ function AppContenido() {
               BACKEND:{' '}
               <span
                 className={
-                  backendOnline ? 'text-emerald-400 font-bold' : 'text-amber-400 font-bold'
+                  estaConectado ? 'text-emerald-400 font-bold' : 'text-amber-400 font-bold'
                 }
               >
-                {backendOnline ? 'CONECTADO' : 'SIN CONEXIÓN'}
+                {estaConectado ? 'CONECTADO' : 'SIN CONEXIÓN'}
               </span>
             </span>
             <span className="flex items-center gap-1.5">
