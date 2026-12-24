@@ -290,6 +290,9 @@ export const HydroTrends: React.FC<HydroTrendsProps> = ({ estaciones, crecidasHi
           Memoria histórica del sistema hídrico provincial para calibración de respuestas de emergencia y
           dimensionamiento de albergues.
         </p>
+        <div className="mb-6 rounded-lg border border-amber-700/60 bg-amber-950/40 px-3 py-2 text-[11px] text-amber-200">
+          Cifras en revisión: no tienen fuente oficial cargada todavía. No usar para decisiones operativas.
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {crecidasHistoricas.map((c) => (
