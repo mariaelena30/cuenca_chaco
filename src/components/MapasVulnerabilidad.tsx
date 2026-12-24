@@ -7,6 +7,7 @@ import { Cuenca, Localidad, EstacionHidrometrica, BarrioVulnerable, TicketSOS, R
 import { MapaAreasAfectadas } from './MapaAreasAfectadas';
 import { LecturaPortalVilelas } from './LecturaPortalVilelas';
 import { ResistenciaComiteMunicipal } from './ResistenciaComiteMunicipal';
+import { PorQueSeInundaResistencia } from './PorQueSeInundaResistencia';
 import { MapaInfraestructura } from './MapaInfraestructura';
 
 // Este proyecto usa Leaflet puro (`leaflet`), no el wrapper `react-leaflet`
@@ -74,6 +75,7 @@ export const MapasVulnerabilidad: React.FC<Props> = ({
   } | null>(null);
 
   const [camara, setCamara] = useState<Vista>(VISTA_GRAN_RESISTENCIA);
+  const [subvista, setSubvista] = useState<'info' | 'mapas'>('info');
   const [filtroRiesgo, setFiltroRiesgo] = useState<string>('TODOS');
 
   // ---- Estación de referencia (Barranqueras) ----
@@ -181,7 +183,7 @@ export const MapasVulnerabilidad: React.FC<Props> = ({
       mapInstanceRef.current = null;
       layersRef.current = null;
     };
-  }, []);
+  }, [subvista]);
 
   // Redibuja las capas cuando cambian los datos o el filtro
   useEffect(() => {
@@ -266,7 +268,6 @@ export const MapasVulnerabilidad: React.FC<Props> = ({
   }, [camara]);
 
   const pendientes = ticketsSOS.filter((t) => t.estado === 'PENDIENTE');
-  const [subvista, setSubvista] = useState<'info' | 'mapas'>('info');
 
   return (
     <div className="space-y-10">
@@ -294,6 +295,7 @@ export const MapasVulnerabilidad: React.FC<Props> = ({
         </h2>
         <LecturaPortalVilelas />
         <ResistenciaComiteMunicipal />
+        <PorQueSeInundaResistencia />
       </div>
 
       )}
