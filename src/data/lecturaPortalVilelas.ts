@@ -118,13 +118,42 @@ export function aplicarLecturaPortalLocalidades<T extends { estacion_hidrometric
 
 // Parte oficial del Comité de Emergencia (Gobierno del Chaco). La publicación no indica fecha.
 export const PARTE_COMITE_EMERGENCIA = {
-  fuente: 'Comité de Emergencia, Gobierno del Chaco (publicación del 21/12/2026, 12:30)',
-  alerta: 'ALERTA AMARILLA por crecida de ríos (21/12, 12:30)',
+  fuente: 'Comité de Emergencia, Gobierno del Chaco (publicación del 26/12/2026, 12:30)',
+  alerta: 'ALERTA ROJA por crecida de ríos (26/12, 12:30). Se recomienda evacuar.',
   rios: [
-    { nombre: 'Río Paraná', altura_m: 7.79, tendencia: 'Crece' },
-    { nombre: 'Río Paraguay', altura_m: 8.78, tendencia: 'Crece' },
+    { nombre: 'Río Paraná', altura_m: 8.0, tendencia: 'Crece' },
+    { nombre: 'Río Paraguay', altura_m: 8.94, tendencia: 'Crece' },
   ],
-  localidades: ['Margarita Belén'],
+  localidades: [
+    'Antequeras',
+    'Isla Santa Rosa',
+    'Las Tres Bocas',
+    'Cinco Bocas',
+    'Isla Soto',
+    'Isla del Cerrito',
+    'Colonia Tacuarí',
+    'El Paranacito',
+    'Puerto Vilelas',
+    'Barranqueras',
+    'Colonia Benítez',
+    'Puerto Bermejo',
+    'Puerto Bermejo Viejo',
+    'Puerto Eva Perón',
+    'General Vedia',
+    'La Leonesa',
+    'Tres Horquetas',
+    'Lapacho',
+    'Las Palmas',
+    'Colonia Cancha Larga',
+    'El Palmar',
+    'Yatay',
+    'La Isla',
+    'Luni',
+    'Avellaneda',
+    'Limita',
+    'Florodora',
+    'Basail (área rural)',
+  ],
 };
 
 // Caminos con circulación interrumpida según el Comité (publicación del 22/12/2026).
