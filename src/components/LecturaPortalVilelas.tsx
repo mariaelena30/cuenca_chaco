@@ -88,6 +88,12 @@ export const LecturaPortalVilelas: React.FC = () => {
         </ul>
         <p className="text-[11px] text-slate-400 mt-2">Localidades y parajes afectados:</p>
         <p className="text-[11px] text-slate-300 leading-relaxed">{PARTE.localidades.join(' · ')}</p>
+        {PARTE.alertaNaranja && (
+          <div className="mt-2 border-t border-slate-600 pt-2">
+            <p className="text-[11px] font-bold text-orange-300 mb-1">{PARTE.alertaNaranja.alerta}</p>
+            <p className="text-[11px] text-slate-300 leading-relaxed">{PARTE.alertaNaranja.localidades.join(' · ')}</p>
+          </div>
+        )}
         <p className="text-[11px] text-slate-500 mt-2">Fuente: {PARTE.fuente}.</p>
       </div>
 
