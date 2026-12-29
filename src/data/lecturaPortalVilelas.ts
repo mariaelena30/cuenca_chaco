@@ -118,15 +118,15 @@ export function aplicarLecturaPortalLocalidades<T extends { estacion_hidrometric
 
 // Parte oficial del Comité de Emergencia (Gobierno del Chaco). La publicación no indica fecha.
 export const PARTE_COMITE_EMERGENCIA = {
-  fuente: 'Comité de Emergencia, Gobierno del Chaco (publicación del 28/12/2026, 08:30)',
-  alerta: 'ALERTA ROJA por crecida de ríos (28/12, 08:30). Se recomienda evacuar.',
+  fuente: 'Comité de Emergencia, Gobierno del Chaco (publicación del 29/12/2026, 11:00)',
+  alerta: 'ALERTA ROJA por crecida de ríos (29/12, 11:00). Se recomienda evacuar.',
   alertaNaranja: {
     alerta: 'ALERTA NARANJA por crecida de ríos (28/12, 08:30)',
     localidades: ['Resistencia', 'Margarita Belén'],
   },
   rios: [
-    { nombre: 'Río Paraná', altura_m: 8.04, tendencia: 'Crece' },
-    { nombre: 'Río Paraguay', altura_m: 9.04, tendencia: 'Crece' },
+    { nombre: 'Río Paraná', altura_m: 8.06, tendencia: 'Crece' },
+    { nombre: 'Río Paraguay', altura_m: 9.05, tendencia: 'Crece' },
   ],
   localidades: [
     'Antequeras',
