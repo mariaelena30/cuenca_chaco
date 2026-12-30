@@ -114,7 +114,7 @@ function redondear(valor: number | null): string {
 function resumen(dias: Dia[]): { texto: string; nivel: 'calma' | 'atencion' | 'alerta' } {
   const conDatos = dias.filter((d) => d.lluvia_mm !== null);
   if (conDatos.length === 0) {
-    return { texto: 'No hay datos de lluvia para este lugar.', nivel: 'calma' };
+    return { texto: 'No tenemos datos de lluvia para este lugar.', nivel: 'calma' };
   }
   const total = conDatos.reduce((a, d) => a + (d.lluvia_mm ?? 0), 0);
   const maximo = conDatos.reduce((a, d) => ((d.lluvia_mm ?? 0) > (a.lluvia_mm ?? 0) ? d : a));
@@ -125,12 +125,22 @@ function resumen(dias: Dia[]): { texto: string; nivel: 'calma' | 'atencion' | 'a
     return { texto: 'No se espera lluvia importante en los próximos 7 días.', nivel: 'calma' };
   }
   const cuando = etiquetaDia(maximo.fecha, indiceMax).toLowerCase();
-  const texto = `Se esperan ${Math.round(total)} mm en la semana. El día más lluvioso sería ${cuando} (${fechaCorta(
+  const base = `En los próximos 7 días se esperan unos ${Math.round(total)} mm en total. El día con más lluvia será ${cuando} (${fechaCorta(
     maximo.fecha
-  )}) con ${Math.round(mmMax)} mm.`;
-  if (mmMax >= 30) return { texto, nivel: 'alerta' };
-  if (mmMax >= 10) return { texto, nivel: 'atencion' };
-  return { texto, nivel: 'calma' };
+  )}), con unos ${Math.round(mmMax)} mm.`;
+  if (mmMax >= 30) {
+    return {
+      texto: `${base} Puede haber lluvia fuerte: no cruces calles ni caminos con agua.`,
+      nivel: 'alerta',
+    };
+  }
+  if (mmMax >= 10) {
+    return {
+      texto: `${base} Puede haber lluvia moderada: mirá los avisos oficiales y evitá zonas bajas con agua.`,
+      nivel: 'atencion',
+    };
+  }
+  return { texto: base, nivel: 'calma' };
 }
 
 const ESTILO_RESUMEN = {
@@ -268,7 +278,7 @@ export function PronosticoLluvia() {
         <div>
           <h2 className="text-lg font-bold text-slate-100">El tiempo en tu localidad</h2>
           <p className="text-sm text-slate-400">
-            Buscá tu localidad y mirá cómo está el tiempo, cuánto llovió y cuánto se espera que llueva.
+            Elegí tu localidad para ver el tiempo de hoy y lo que se espera para los próximos 7 días.
           </p>
         </div>
       </div>
@@ -435,7 +445,7 @@ export function PronosticoLluvia() {
                     {d.lluvia_mm === null ? 's/d' : `${Math.round(mm)} mm`}
                   </span>
                   <span className="text-[11px] text-sky-300">
-                    {d.probabilidad === null ? '' : `${d.probabilidad}% prob.`}
+                    {d.probabilidad === null ? '' : `${d.probabilidad}% de chance`}
                   </span>
                 </div>
               );
@@ -457,9 +467,9 @@ export function PronosticoLluvia() {
       )}
 
       <p className="mt-5 text-xs leading-relaxed text-slate-500">
-        Datos de un modelo meteorológico (Open-Meteo), no de una estación de medición ni un aviso oficial. Los
-        milímetros son por día: una lluvia concentrada en pocas horas es más peligrosa que la misma cantidad
-        repartida. Para alertas oficiales consultá el{' '}
+        Este pronóstico sale de un modelo meteorológico (Open-Meteo). No es un aviso oficial ni mide la lluvia en
+        el lugar. Un milímetro (mm) equivale a un litro de agua por metro cuadrado. Una lluvia fuerte en pocas
+        horas es más peligrosa que la misma cantidad repartida en el día. Para alertas oficiales consultá el{' '}
         <a
           href="https://www.argentina.gob.ar/smn"
           target="_blank"
