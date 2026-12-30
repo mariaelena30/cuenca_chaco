@@ -3,17 +3,17 @@
 // NO es una conexión en vivo: hay que actualizar estos valores a mano.
 export const LECTURA_PORTAL_VILELAS = {
   estacion: 'Río Paraná en Puerto Barranqueras',
-  altura_m: 8.10,
+  altura_m: 8.08,
   // Cambio que informa el portal respecto de la lectura anterior.
-  cambio_m: 0,
+  cambio_m: -0.02,
   // Hora de actualización que muestra el portal (GMT-3).
-  actualizado: '2026-12-30T08:00:00-03:00',
+  actualizado: '2026-12-30T16:00:00-03:00',
   umbral_alerta_m: 6.0,
   umbral_evacuacion_m: 6.5,
   estado_portal: 'EVACUACIÓN',
-  variacion: 'Estacionado desde la lectura anterior (2 h)',
+  variacion: 'Bajó 2 cm desde la lectura anterior (2 h)',
   // Momento en que se copió el dato (GMT-3).
-  copiado: '2026-12-30T10:12:00-03:00',
+  copiado: '2026-12-30T19:31:00-03:00',
   fuente: 'Hidroalerta Vilelas · Municipalidad de Puerto Vilelas',
   url: 'https://hidrometro.concejovilelas.com/',
 };
