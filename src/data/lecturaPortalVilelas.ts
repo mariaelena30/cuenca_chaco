@@ -34,11 +34,11 @@ export const ZONAS_PORTAL_VILELAS: { nombre: string; estado: EstadoZonaPortal }[
 // Los umbrales 6,50 / 7,00 vienen de agrofy (que cita INA / Prefectura); el Comité no los publica.
 // No es el portal de Vilelas.
 export const LECTURA_PARAGUAY = {
-  altura_m: 9.04,
-  fecha: '2026-12-28',
+  altura_m: 9.05,
+  fecha: '2026-12-29',
   umbral_alerta_m: 6.5,
   umbral_evacuacion_m: 7.0,
-  fuente: 'Comité de Emergencia, Gobierno del Chaco (28/12/2026 08:30, crece). Umbrales: agrofy (cita INA / Prefectura)',
+  fuente: 'Comité de Emergencia, Gobierno del Chaco (29/12/2026 11:00, crece). Umbrales: agrofy (cita INA / Prefectura)',
   url: 'https://www.instagram.com/comitedeemergencia.chaco/',
 };
 

@@ -27,7 +27,15 @@ export const PorQueSeInundaResistencia: React.FC = () => (
         (+0,06 m en 24 h). Superó el nivel de evacuación de 6,50 m.
       </p>
       <p className="text-xs text-slate-100 mt-1">
-        Pronóstico de Defensa Civil: el río seguirá subiendo, <span className="font-bold">hasta unos 8,00 m hacia el 30/12</span>.
+        Pronóstico de Defensa Civil (23/12): el río seguiría subiendo, <span className="font-bold">hasta unos 8,00 m hacia el 30/12</span>.
+      </p>
+    </div>
+
+    <div className="rounded-lg border border-slate-700 bg-slate-950/60 p-3">
+      <div className="text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Situación al 31/12</div>
+      <p className="text-xs text-slate-100">
+        Río Paraná en Puerto Barranqueras: <span className="font-bold">8,07 m</span> a las 12:00 del 31/12, según el portal
+        de Hidroalerta Vilelas (estacionado, bajó 3 cm desde la lectura anterior). Sigue por encima del nivel de evacuación de 6,50 m.
       </p>
     </div>
 
