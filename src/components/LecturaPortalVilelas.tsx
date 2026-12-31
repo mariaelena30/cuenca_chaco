@@ -129,6 +129,10 @@ export const LecturaPortalVilelas: React.FC = () => {
             <li key={t}>{t}</li>
           ))}
         </ul>
+        <p className="text-[11px] text-slate-300 mt-2">
+          Más reciente (La Voz del Chaco, 29/12): caminos intransitables en Puerto Vilelas, Colonia Benítez, Isla del
+          Cerrito, Puerto Eva Perón, Basail, Villa Ángela y Campo Largo.
+        </p>
         <p className="text-[11px] text-slate-500 mt-2">Fuente: {CAMINOS.fuente}.</p>
       </div>
 
