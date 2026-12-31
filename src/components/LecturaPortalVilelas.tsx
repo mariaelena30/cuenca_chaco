@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { LECTURA_PORTAL_VILELAS as L, ZONAS_PORTAL_VILELAS, PARTE_COMITE_EMERGENCIA as PARTE, CAMINOS_COMITE_22_12 as CAMINOS, CAUDAL_EBY_27_12 as CAUDAL_EBY } from '../data/lecturaPortalVilelas';
+import { LECTURA_PORTAL_VILELAS as L, ZONAS_PORTAL_VILELAS, PARTE_COMITE_EMERGENCIA as PARTE, CAMINOS_COMITE_22_12 as CAMINOS, CAUDAL_EBY_27_12 as CAUDAL_EBY, PARAGUAY_ISLA_DEL_CERRITO_31_12 as PARAG_IDC } from '../data/lecturaPortalVilelas';
 
 const horasDesde = (iso: string): number => (Date.now() - new Date(iso).getTime()) / 3_600_000;
 
@@ -94,6 +94,13 @@ export const LecturaPortalVilelas: React.FC = () => {
             <p className="text-[11px] text-slate-300 leading-relaxed">{PARTE.alertaNaranja.localidades.join(' · ')}</p>
           </div>
         )}
+        <div className="mt-2 border-t border-slate-600 pt-2">
+          <p className="text-[11px] font-bold text-violet-300 mb-1">Río Paraguay en Isla del Cerrito</p>
+          <p className="text-[11px] text-slate-300 leading-relaxed">
+            {coma(PARAG_IDC.altura_m)} m a las {PARAG_IDC.hora.split(', ')[1]} del {PARAG_IDC.hora.split(', ')[0]}.
+          </p>
+          <p className="text-[11px] text-slate-500 mt-1">Fuente: {PARAG_IDC.fuente}.</p>
+        </div>
         <div className="mt-2 border-t border-slate-600 pt-2">
           <p className="text-[11px] font-bold text-sky-300 mb-1">Caudal del Paraná (Yacyretá)</p>
           <p className="text-[11px] text-slate-300 leading-relaxed">{CAUDAL_EBY.texto}</p>

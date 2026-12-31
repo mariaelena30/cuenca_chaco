@@ -166,6 +166,13 @@ export const CAUDAL_EBY_27_12 = {
   fuente: 'Entidad Binacional Yacyretá, informado el 27/12/2026 (vía El Día)',
 };
 
+// Río Paraguay en Isla del Cerrito según la APA (medianoche del 31/12/2026). Sin umbrales: no verificados para esta estación.
+export const PARAGUAY_ISLA_DEL_CERRITO_31_12 = {
+  altura_m: 9.11,
+  hora: '31/12/2026, 00:00',
+  fuente: 'Administración Provincial del Agua (APA), vía La Voz del Chaco (31/12/2026)',
+};
+
 // Caminos con circulación interrumpida según el Comité (publicación del 22/12/2026).
 export const CAMINOS_COMITE_22_12 = {
   fuente: 'Comité de Emergencia, Gobierno del Chaco (alerta por desvíos y circulación, 22/12/2026)',
