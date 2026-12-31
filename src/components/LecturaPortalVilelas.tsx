@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { LECTURA_PORTAL_VILELAS as L, ZONAS_PORTAL_VILELAS, PARTE_COMITE_EMERGENCIA as PARTE, CAMINOS_COMITE_22_12 as CAMINOS, CAUDAL_EBY_27_12 as CAUDAL_EBY, PARAGUAY_ISLA_DEL_CERRITO_31_12 as PARAG_IDC } from '../data/lecturaPortalVilelas';
+import { LECTURA_PORTAL_VILELAS as L, ZONAS_PORTAL_VILELAS, PARTE_COMITE_EMERGENCIA as PARTE, CAMINOS_COMITE_22_12 as CAMINOS, CAUDAL_EBY_27_12 as CAUDAL_EBY, PARAGUAY_ISLA_DEL_CERRITO_31_12 as PARAG_IDC, PARTE_CHACO_31_12 as PARTE_CHACO } from '../data/lecturaPortalVilelas';
 
 const horasDesde = (iso: string): number => (Date.now() - new Date(iso).getTime()) / 3_600_000;
 
@@ -99,7 +99,20 @@ export const LecturaPortalVilelas: React.FC = () => {
           <p className="text-[11px] text-slate-300 leading-relaxed">
             {coma(PARAG_IDC.altura_m)} m a las {PARAG_IDC.hora.split(', ')[1]} del {PARAG_IDC.hora.split(', ')[0]}.
           </p>
+          <p className="text-[11px] text-slate-300 leading-relaxed mt-1">
+            Las Palmas: {coma(PARTE_CHACO.paraguay_las_palmas_m)} m a las {PARTE_CHACO.paraguay_las_palmas_hora}.
+          </p>
           <p className="text-[11px] text-slate-500 mt-1">Fuente: {PARAG_IDC.fuente}.</p>
+        </div>
+        <div className="mt-2 border-t border-slate-600 pt-2">
+          <p className="text-[11px] font-bold text-amber-300 mb-1">Personas afectadas en Chaco (último parte oficial)</p>
+          <p className="text-[11px] text-slate-300 leading-relaxed">
+            {PARTE_CHACO.evacuados_y_autoevacuados.toLocaleString('es-AR')} evacuados y autoevacuados
+            (+{PARTE_CHACO.nuevos_en_24h} en las últimas 24 h). {PARTE_CHACO.aislados} personas aisladas.
+            {' '}{PARTE_CHACO.alojados_en_centros} alojadas en centros de la provincia.
+            {' '}En Puerto Vilelas (centro Kagiva): {PARTE_CHACO.centro_kagiva_puerto_vilelas} personas.
+          </p>
+          <p className="text-[11px] text-slate-500 mt-1">Fuente: {PARTE_CHACO.fuente}.</p>
         </div>
         <div className="mt-2 border-t border-slate-600 pt-2">
           <p className="text-[11px] font-bold text-sky-300 mb-1">Caudal del Paraná (Yacyretá)</p>

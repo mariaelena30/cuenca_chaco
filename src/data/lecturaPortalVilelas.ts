@@ -173,6 +173,18 @@ export const PARAGUAY_ISLA_DEL_CERRITO_31_12 = {
   fuente: 'Administración Provincial del Agua (APA), vía La Voz del Chaco (31/12/2026)',
 };
 
+// Último parte oficial de la provincia (31/12/2026), vía La Voz del Chaco y DataChaco.
+export const PARTE_CHACO_31_12 = {
+  paraguay_las_palmas_m: 8.88,
+  paraguay_las_palmas_hora: '03:00',
+  evacuados_y_autoevacuados: 3889,
+  nuevos_en_24h: 319,
+  aislados: 540,
+  alojados_en_centros: 674,
+  centro_kagiva_puerto_vilelas: 294,
+  fuente: 'Gobierno del Chaco, último parte oficial (vía La Voz del Chaco y DataChaco, 31/12/2026)',
+};
+
 // Caminos con circulación interrumpida según el Comité (publicación del 22/12/2026).
 export const CAMINOS_COMITE_22_12 = {
   fuente: 'Comité de Emergencia, Gobierno del Chaco (alerta por desvíos y circulación, 22/12/2026)',
