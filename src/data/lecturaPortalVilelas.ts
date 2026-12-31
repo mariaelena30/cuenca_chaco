@@ -118,15 +118,12 @@ export function aplicarLecturaPortalLocalidades<T extends { estacion_hidrometric
 
 // Parte oficial del Comité de Emergencia (Gobierno del Chaco). La publicación no indica fecha.
 export const PARTE_COMITE_EMERGENCIA = {
-  fuente: 'Comité de Emergencia, Gobierno del Chaco (alerta y localidades, publicación del 29/12/2026, 11:00). Niveles: APA, parte provincial del 31/12/2026',
-  alerta: 'ALERTA ROJA por crecida de ríos (29/12, 11:00). Se recomienda evacuar.',
-  alertaNaranja: {
-    alerta: 'ALERTA NARANJA por crecida de ríos (28/12, 08:30)',
-    localidades: ['Resistencia', 'Margarita Belén'],
-  },
+  fuente: 'Comité de Emergencia, Gobierno del Chaco (publicación del 31/12/2026, 11:00)',
+  alerta: 'ALERTA ROJA por crecida de ríos (31/12, 11:00). Se recomienda evacuar.',
+  alertaNaranja: null as null | { alerta: string; localidades: string[] },
   rios: [
-    { nombre: 'Río Paraná (Barranqueras, 31/12 06:00)', altura_m: 8.10, tendencia: 'Estacionado' },
-    { nombre: 'Río Paraguay (Isla del Cerrito, 31/12 00:00)', altura_m: 9.11, tendencia: 'Crece' },
+    { nombre: 'Río Paraná', altura_m: 8.1, tendencia: 'Crece' },
+    { nombre: 'Río Paraguay', altura_m: 9.11, tendencia: 'Crece' },
   ],
   localidades: [
     'Antequeras',
